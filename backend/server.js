@@ -3,6 +3,11 @@ import cors from 'cors';
 import dotenv from 'dotenv';
 import { pool } from './src/db/pool.js';
 import { errorHandler } from './src/errors/AppError.js';
+import authRoutes from './src/routes/auth.js';
+import requisitionRoutes from './src/routes/requisition.js';
+import workflowRoutes from './src/routes/workflow.js';
+import dashboardRoutes from './src/routes/dashboard.js';
+import catalogRoutes from './src/routes/catalog.js';
 
 dotenv.config();
 
@@ -27,7 +32,12 @@ app.get('/api/health', async (_req, res, next) => {
   }
 });
 
-// Route mounts (to be wired as each module is built)
+// Route mounts
+app.use('/api/auth', authRoutes);
+app.use('/api/requisitions', requisitionRoutes);
+app.use('/api/workflow', workflowRoutes);
+app.use('/api/dashboard', dashboardRoutes);
+app.use('/api/catalog', catalogRoutes);
 
 // 404 fallback
 app.use((_req, res) => {

@@ -37,7 +37,7 @@
 - `backend/src/controllers/dashboard.js` — Handles dashboard analytics and overdue alert HTTP requests via `services/dashboard.js`.
 - `backend/src/controllers/catalog.js` — Handles vendor, catalog item, and quarterly budget HTTP requests via `services/catalog.js`.
 - `backend/src/routes/auth.js` — Mounts auth endpoints (`/api/auth/*`) to `controllers/auth.js`.
-- `backend/src/routes/requisitions.js` — Mounts requisition, line-item, comment, timeline, and CSV endpoints to `controllers/requisition.js`.
+- `backend/src/routes/requisition.js` — Mounts requisition, line-item, comment, timeline, and CSV endpoints to `controllers/requisition.js`.
 - `backend/src/routes/workflow.js` — Mounts lifecycle, bulk-approve, approver assignment, and receipt endpoints to `controllers/workflow.js`.
 - `backend/src/routes/dashboard.js` — Mounts dashboard KPI/chart and overdue alert endpoints to `controllers/dashboard.js`.
 - `backend/src/routes/catalog.js` — Mounts vendor catalog and quarterly budget endpoints to `controllers/catalog.js`.

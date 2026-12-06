@@ -161,3 +161,9 @@ Theoretical explanation of `helpers.js` (strict >2 decimal rejection vs PG silen
 
 ### What you got
 Added `asyncHandler` to `backend/src/errors/AppError.js` and created all 5 controllers (`auth`, `requisition`, `workflow`, `dashboard`, `catalog`) under `backend/src/controllers/` matching service signatures, consistent HTTP status codes, and safe request parameter parsing.
+
+### Prompt 23
+> create the routes check for naming consistencies and logical correctness
+
+### What you got
+Created all 5 routers under `backend/src/routes/` (`auth`, `requisition`, `workflow`, `dashboard`, `catalog`) with static-before-param ordering, `requireAuth`/`requireRole` guards, and wired them into `backend/server.js`. Aligned `requisition.js` naming in `docs/plan.md`.

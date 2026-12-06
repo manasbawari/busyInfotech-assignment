@@ -13,15 +13,15 @@ below, not necessarily the last one; add a **Later reversed:** line to whichever
 
 ## Decision 2
 
-- **Chose:**
-- **Rejected:**
-- **Why:**
+- **Chose:** Denormalize `requisitions.total_amount` (updated transactionally on line changes) and snapshot `unit_price`/`description` on `requisition_lines`.
+- **Rejected:** Computing `SUM(ordered_qty * unit_price)` dynamically on every list/sort/dashboard query, or referencing live catalog prices.
+- **Why:** Enables fast server-side sorting/filtering by total and dashboard commitment sums, while preserving historical line prices if catalog items change.
 
 ## Decision 3
 
-- **Chose:**
-- **Rejected:**
-- **Why:**
+- **Chose:** Dedicated `receipts`, `receipt_lines`, and `requisition_comments` tables + `ON DELETE RESTRICT` + `version` column (`SELECT FOR UPDATE`), instead of `JSONB` timeline blobs.
+- **Rejected:** Storing comments/receipts as `JSONB` in `requisition_timeline` or allowing `CASCADE` deletes.
+- **Why:** Enforces relational integrity, preserves individual partial deliveries, prevents hard deletion of audited history, and prevents concurrent state/receipt races.
 
 ## Decision 4
 

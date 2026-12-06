@@ -58,3 +58,15 @@ Added rule #7 to `brief.md` to keep `.md` updates terse and bulleted.
 
 ### What you got
 Logged Prompts 4–5 in `docs/ai-prompts.md` and updated `brief.md` rule #4 to log prompts in parallel.
+
+### Prompt 6
+> create a preferred schema for the system based on the requirments. you are a database specialist so design the schema for it to be acid complient and with normalisation/denormalisation tradeoffs, log into respecive .md files. write in brief what the schema is and what are the nromalisation/denormalisations tradeoffs.
+
+### What you got
+Designed ACID PostgreSQL schema in `docs/schema.md` (9 tables, `NUMERIC` decimals, DB vs app constraints, denormalization tradeoffs, 100x bottlenecks) and logged Decision 2 in `docs/decisions.md`.
+
+### Prompt 7
+> Review and fix the following issues in my Procurement & Purchase Requisitions database schema: [receipts/receipt_lines, approval assignment+limit, append-only timeline without JSONB, transactional total_amount, vendors+catalog normalization, budget non-double-counting, business rules, no hard deletes, optimistic locking/SELECT FOR UPDATE, overdue alert reappearance].
+
+### What you got
+Updated `docs/schema.md` (13 tables: added `vendors`, `requisition_comments`, `receipts`, `receipt_lines`; `ON DELETE RESTRICT`; `version` + `SELECT FOR UPDATE`; DB immutability triggers; budget utilization rule) and logged Decision 3 in `docs/decisions.md`.

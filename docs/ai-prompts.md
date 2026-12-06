@@ -149,3 +149,15 @@ Deferred `seed.js` and created `backend/src/utils/helpers.js` plus all 5 exporta
 
 ### What you got
 Renamed `services/*.service.js` → `services/*.js` (and aligned `controllers/`/`routes/` naming in `docs/plan.md`). Fixed 6 logic/consistency issues: UTC date-shift bug on `DATE` formatting (`formatDateOnly`), archived-requisition transition/edit guards, catalog swap/inactive-item line edit edge cases, redundant budget SQL deduplication across `dashboard`/`catalog`, `lines` type validation, and smarter higher-approver escalation lookup.
+
+### Prompt 21
+> what is the need for helper.js since postgres alreayd check these, ans in thoery only dont change code
+
+### What you got
+Theoretical explanation of `helpers.js` (strict >2 decimal rejection vs PG silent rounding, float-safe integer cents vs PG string `NUMERIC`, fail-fast field validation, local `Date` timezone driver quirk, and CSV/quarter formatting).
+
+### Prompt 22
+> create the controller for the services now. check for naming consistencies and logical correctness
+
+### What you got
+Added `asyncHandler` to `backend/src/errors/AppError.js` and created all 5 controllers (`auth`, `requisition`, `workflow`, `dashboard`, `catalog`) under `backend/src/controllers/` matching service signatures, consistent HTTP status codes, and safe request parameter parsing.

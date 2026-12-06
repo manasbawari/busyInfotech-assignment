@@ -37,6 +37,10 @@ export class ConflictError extends AppError {
   }
 }
 
+export function asyncHandler(fn) {
+  return (req, res, next) => Promise.resolve(fn(req, res, next)).catch(next);
+}
+
 /**
  * Centralized Express error-handling middleware.
  * Maps domain AppErrors and PostgreSQL constraint errors to JSON responses.

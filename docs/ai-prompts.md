@@ -88,3 +88,9 @@ Renamed directories in `docs/plan.md` to `backend/` and `frontend/`, removed red
 
 ### What you got
 Added `backend/src/controllers/`, `backend/src/services/`, and `backend/src/errors/` layers to `docs/plan.md` matching the 5 domain modules (`auth`, `requisition`, `workflow`, `dashboard`, `catalog`).
+
+### Prompt 11
+> create backend folder and write the sql comommands according to the plan.md and schema.md
+
+### What you got
+Created `backend/src/db/schema.sql` with all 13 PostgreSQL tables, exact `NUMERIC` types, `CHECK` constraints, `ON DELETE RESTRICT` protections, indexes, `updated_at` trigger, and `BEFORE UPDATE OR DELETE` immutability triggers.

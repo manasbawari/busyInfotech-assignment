@@ -112,3 +112,27 @@ Created `backend/src/index.js` with CORS, JSON parsing, `/api/health` DB check, 
 
 ### What you got
 Moved entry point to `backend/server.js` with default port `3000`, removed `backend/src/index.js`, and updated `backend/package.json`, `backend/.env.example`, and `docs/plan.md`.
+
+### Prompt 15
+> ERROR: relation "receipt_lines" does not exist SQL state: 42P01 this error shown when running the queries in pgadmin
+
+### What you got
+Explained that `42P01` in pgAdmin happens when only part of `schema.sql` is highlighted/executed (specifically `CREATE INDEX` or `DROP TRIGGER ... ON receipt_lines` before `CREATE TABLE receipt_lines` runs) or an earlier statement wasn't committed; added `backend/src/db/migrate.js` to run the full schema transactionally via `npm run migrate`.
+
+### Prompt 16
+> NOTICE: trigger ... does not exist, skipping ... Query returned successfully in 664 msec. check the queries and remoce the migrate.js file
+
+### What you got
+Verified `schema.sql` queries and confirmed the `DROP TRIGGER IF EXISTS` notices are normal on initial creation (all 13 tables, constraints, indexes, and triggers succeeded). Removed `backend/src/db/migrate.js` and updated `backend/package.json` and `docs/plan.md`.
+
+### Prompt 17
+> no tables are made inside postgres
+
+### What you got
+Queried PostgreSQL via `backend/src/db/pool.js` and verified all 13 tables already exist in database `busyinfotech` under schema `public` (likely viewing the `postgres` DB instead of `busyinfotech`, or pgAdmin tree needs Refresh).
+
+### Prompt 18
+> showing now upon refresh, check the schema again againts the requirement and plan
+
+### What you got
+Audited `backend/src/db/schema.sql` against `README.md`, `brief.md`, `docs/schema.md`, and `docs/plan.md`; confirmed 1:1 coverage across all 13 tables, constraints, triggers, and indexes.

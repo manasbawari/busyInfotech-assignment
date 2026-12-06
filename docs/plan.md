@@ -22,7 +22,6 @@
 - `backend/server.js` — Express entry point configuring CORS, JSON parsing, routes, and centralized error handling.
 - `backend/src/db/pool.js` — PostgreSQL connection pool and shared transactional execution helper.
 - `backend/src/db/schema.sql` — DDL for all 13 tables, `CHECK` constraints, indexes, and append-only triggers.
-- `backend/src/db/migrate.js` — Script applying `schema.sql` to the configured PostgreSQL database.
 - `backend/src/db/seed.js` — Idempotent seed script creating demo users, departments, budgets, catalog, and requisitions.
 - `backend/src/middleware/auth.js` — JWT verification and server-side role (`requester`/`approver`) guard middleware.
 - `backend/src/errors/AppError.js` — Custom HTTP/domain error classes (`400`, `401`, `403`, `404`, `409`) and centralized Express error handler.

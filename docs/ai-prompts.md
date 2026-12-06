@@ -94,3 +94,21 @@ Added `backend/src/controllers/`, `backend/src/services/`, and `backend/src/erro
 
 ### What you got
 Created `backend/src/db/schema.sql` with all 13 PostgreSQL tables, exact `NUMERIC` types, `CHECK` constraints, `ON DELETE RESTRICT` protections, indexes, `updated_at` trigger, and `BEFORE UPDATE OR DELETE` immutability triggers.
+
+### Prompt 12
+> donwload the required libraries and create the middlewares and initialise gitignore
+
+### What you got
+Initialized `.gitignore`, `backend/package.json` + installed npm packages (`express`, `pg`, `jsonwebtoken`, `bcryptjs`, `cors`, `dotenv`), `backend/.env.example`, `backend/src/db/pool.js`, `backend/src/errors/AppError.js` (error classes + `errorHandler`), and `backend/src/middleware/auth.js` (`requireAuth`, `requireRole`).
+
+### Prompt 13
+> create entry file in backend with db connection check
+
+### What you got
+Created `backend/src/index.js` with CORS, JSON parsing, `/api/health` DB check, startup `SELECT 1` PostgreSQL verification, 404 fallback, and centralized `errorHandler`.
+
+### Prompt 14
+> ive changed the port to 3000 by default, also the index.js file is inside src, but it should be under backend, change the nsame to server.js
+
+### What you got
+Moved entry point to `backend/server.js` with default port `3000`, removed `backend/src/index.js`, and updated `backend/package.json`, `backend/.env.example`, and `docs/plan.md`.

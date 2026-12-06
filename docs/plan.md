@@ -19,7 +19,7 @@
 ### Backend (`backend/`)
 - `backend/package.json` — Dependencies (`express`, `pg`, `jsonwebtoken`, `bcryptjs`, `cors`, `dotenv`) and run scripts.
 - `backend/.env.example` — Backend env template (`PORT`, `DATABASE_URL`, `JWT_SECRET`, `CORS_ORIGIN`).
-- `backend/src/index.js` — Express entry point configuring CORS, JSON parsing, routes, and centralized error handling.
+- `backend/server.js` — Express entry point configuring CORS, JSON parsing, routes, and centralized error handling.
 - `backend/src/db/pool.js` — PostgreSQL connection pool and shared transactional execution helper.
 - `backend/src/db/schema.sql` — DDL for all 13 tables, `CHECK` constraints, indexes, and append-only triggers.
 - `backend/src/db/migrate.js` — Script applying `schema.sql` to the configured PostgreSQL database.

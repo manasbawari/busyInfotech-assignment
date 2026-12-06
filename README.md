@@ -100,15 +100,15 @@ complete, the alert returns.
 None of these are required, and none substitute for a goal above. If you finish all ten with
 time left over, pick whichever of these sounds most useful and build it:
 
-- Multi-level approval chains beyond a single escalation step.
-- A vendor catalog with preferred items and negotiated pricing.
-- Three-way matching between requisition, receipt and vendor invoice.
-- Budget tracking against each department's quarterly allocation.
-- Vendor performance scoring based on delivery timeliness.
-- Blanket purchase orders spanning multiple deliveries over time.
-- Email notifications when a requisition needs approval or is overdue.
-- A mobile-friendly approval flow for approving requests on the go.
-- Automatic reorder suggestions based on historical purchasing patterns.
+- 1. Multi-level approval chains beyond a single escalation step.
+- 2. A vendor catalog with preferred items and negotiated pricing. **do it along side** 
+- 3. Three-way matching between requisition, receipt and vendor invoice.
+- 4. Budget tracking against each department's quarterly allocation. **do it along side**
+- 5. Vendor performance scoring based on delivery timeliness.
+- 6. Blanket purchase orders spanning multiple deliveries over time.
+- 7. Email notifications when a requisition needs approval or is overdue.
+- 8. A mobile-friendly approval flow for approving requests on the go. **do it along side**
+- 9. Automatic reorder suggestions based on historical purchasing patterns.
 
 
 ---

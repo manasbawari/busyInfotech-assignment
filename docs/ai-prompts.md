@@ -70,3 +70,21 @@ Designed ACID PostgreSQL schema in `docs/schema.md` (9 tables, `NUMERIC` decimal
 
 ### What you got
 Updated `docs/schema.md` (13 tables: added `vendors`, `requisition_comments`, `receipts`, `receipt_lines`; `ON DELETE RESTRICT`; `version` + `SELECT FOR UPDATE`; DB immutability triggers; budget utilization rule) and logged Decision 3 in `docs/decisions.md`.
+
+### Prompt 8
+> create an implementation plan for the project with file structure (backend frontedn schema, env etc). do not write any code in the implementation plan. write the filenames and a single line description as to what will be in the particular file
+
+### What you got
+Created the 6-session build plan and complete root/`server/`/`client/` file structure (filenames + 1-line descriptions, no code) in `docs/plan.md`.
+
+### Prompt 9
+> rename the files as backend/.. and frontend/.. etc and remove unneccesary complexity while maintaining the structure and functions
+
+### What you got
+Renamed directories in `docs/plan.md` to `backend/` and `frontend/`, removed redundant root `.env.example` and thin wrapper/route files (consolidated into 5 cohesive backend route modules and core frontend components), preserving all 10 core + 3 stretch features.
+
+### Prompt 10
+> you did not wrote /contoller, /services, / error folder
+
+### What you got
+Added `backend/src/controllers/`, `backend/src/services/`, and `backend/src/errors/` layers to `docs/plan.md` matching the 5 domain modules (`auth`, `requisition`, `workflow`, `dashboard`, `catalog`).

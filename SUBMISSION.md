@@ -23,10 +23,10 @@ request can take up to a minute.>
 
 | Layer | What you used | Why |
 |-------|---------------|-----|
-| Frontend | | |
-| Backend | | |
-| Database | | |
-| Hosting | | |
+| Frontend | React, Vite, CSS | Fast SPA development with direct, lightweight styling and responsive mobile layout control |
+| Backend | Node.js, Express, JWT | Simple REST API structure with stateless token auth and explicit server-side role/limit middleware |
+| Database | PostgreSQL | Relational integrity for requisitions/lines/M:N approvers, exact `NUMERIC` decimals, and append-only audit logs |
+| Hosting | *(TBD)* | *(To be filled once deployed to free-tier hosting)* |
 
 ## Goal checklist
 

@@ -7,9 +7,9 @@ below, not necessarily the last one; add a **Later reversed:** line to whichever
 
 ## Decision 1
 
-- **Chose:**
-- **Rejected:**
-- **Why:**
+- **Chose:** React + Vite + plain CSS (frontend), Node.js + Express + JWT (backend), and PostgreSQL (database).
+- **Rejected:** Next.js full-stack monolith, ORM-heavy abstractions with SQLite/NoSQL, and heavy CSS component frameworks.
+- **Why:** Keeps frontend and backend cleanly separated for independent free-tier deployment, gives full control over exact `NUMERIC` decimal arithmetic and SQL-level filtering/pagination in PostgreSQL, and avoids framework/styling overhead within the 12-hour budget.
 
 ## Decision 2
 

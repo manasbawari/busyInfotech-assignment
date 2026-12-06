@@ -136,3 +136,16 @@ Queried PostgreSQL via `backend/src/db/pool.js` and verified all 13 tables alrea
 
 ### What you got
 Audited `backend/src/db/schema.sql` against `README.md`, `brief.md`, `docs/schema.md`, and `docs/plan.md`; confirmed 1:1 coverage across all 13 tables, constraints, triggers, and indexes.
+
+### Prompt 19
+> reject the seed file concept for now and proceed to write the services. double check the services commands and the expected outcomes as per the project plan and brief. do not make changes to postgres by simulating queries on it. write the services into exportable components covering for all the features
+
+### What you got
+Deferred `seed.js` and created `backend/src/utils/helpers.js` plus all 5 exportable service modules (`auth`, `requisition`, `workflow`, `dashboard`, `catalog`) covering all 10 core goals and Stretch #2/#4 without querying or mutating PostgreSQL.
+
+### Prompt 20
+> the files are already segregated under respective folders so remove the .service convention
+> also check the services code for discrepencies, naming convention and relavance and consistency and logic.
+
+### What you got
+Renamed `services/*.service.js` → `services/*.js` (and aligned `controllers/`/`routes/` naming in `docs/plan.md`). Fixed 6 logic/consistency issues: UTC date-shift bug on `DATE` formatting (`formatDateOnly`), archived-requisition transition/edit guards, catalog swap/inactive-item line edit edge cases, redundant budget SQL deduplication across `dashboard`/`catalog`, `lines` type validation, and smarter higher-approver escalation lookup.

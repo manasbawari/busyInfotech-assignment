@@ -42,17 +42,17 @@
 - Consumes `GET /api/requisitions` (100% server-side search `q`, `status`, `departmentId`, `ownerId`, `overdue`, `assignedToMe`, `archived`, `sortBy`, `sortOrder`, `page`, `limit`).
 - **API Alignment Notes:**
   - `ownerId` dropdown populated via `GET /api/auth/owners` (**Approver only**).
-  - `status=Rejected` returns requisitions returned to `Draft` whose latest timeline event is `Rejected` (rows still show `status: "Draft"`).
+  - `status=Rejected` natively returns requisitions in `Rejected` status (editable/resubmittable like `Draft`).
 - **Roles:** **Requester** sees own rows, `+ New Requisition`, and row `Archive`/`Restore`; **Approver** sees all accessible rows, Owner filter, and `Export Open Commitments CSV` (`GET /api/requisitions/export/open-commitments`).
 
 ### 5.4 Create / Detail Requisition (`RequisitionDetailPage` — `/requisitions/new`, `/requisitions/:id`)
 - Consumes `GET /api/requisitions/:id`, sending `requisition.version` on mutations (handling `409 Conflict` with a reload prompt).
-- **Header & Vendor:** Title, Department (`GET /api/catalog/departments`), Vendor picker (`GET /api/catalog/vendors`) **or** free-text `vendor_name` toggle, `needed_by_date` (`YYYY-MM-DD`), Status/Overdue badges, server `total_amount`. If latest timeline entry is `Rejected`, displays an alert banner with the rejection `reason`.
+- **Header & Vendor:** Title, Department (`GET /api/catalog/departments`), Vendor picker (`GET /api/catalog/vendors`) **or** free-text `vendor_name` toggle, `needed_by_date` (`YYYY-MM-DD`), Status/Overdue badges, server `total_amount`. When `status === 'Rejected'`, displays a rejection banner with the latest `reason` from `timeline` above the editable form.
 - **Line Items (`LineItemsEditor`):** Renders `description`, `ordered_qty`, `unit_price`, `received_qty`, and client-multiplied row subtotal (`ordered_qty × unit_price` in cents; server `total_amount` is authoritative).
-  - **Requester (`Draft` only):** Add/Edit/Delete lines (`POST/PATCH/DELETE /api/requisitions/:id/lines...`), optional catalog item picker (`GET /api/catalog/items?activeOnly=true`, Stretch #2).
-  - **Approver / Post-Submit:** Strictly read-only lines.
+  - **Requester (`Draft` or `Rejected`):** Add/Edit/Delete lines (`POST/PATCH/DELETE /api/requisitions/:id/lines...`), optional catalog item picker (`GET /api/catalog/items?activeOnly=true`, Stretch #2).
+  - **Approver / Submitted+:** Strictly read-only lines.
 - **Role Action Bar:**
-  - **Requester (Owner):** Save Draft (`PATCH`), `Submit` (`POST /workflow/:id/submit`), `Archive`/`Restore`.
+  - **Requester (Owner):** Save edits (`PATCH` on `Draft`/`Rejected`), `Submit`/`Resubmit` (`POST /workflow/:id/submit`), `Archive`/`Restore`.
   - **Approver:** Eligible Approvers panel (`GET /workflow/approvers`, `POST/DELETE /workflow/:id/approvers`), `Approve`/`Reject` (mandatory reason) on `Submitted`, `Mark Ordered` on `Approved`, `Extend Needed-By Date` & `Record Receipt` (`ReceiptModal`) on `Ordered`.
 - **Immutable Timeline (`TimelinePanel`):** Read-only feed (`created`, `status_change`, `receipt`, `comment`) + `POST /api/requisitions/:id/comments` box.
 

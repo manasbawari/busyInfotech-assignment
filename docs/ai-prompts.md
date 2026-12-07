@@ -228,3 +228,9 @@ Updated `frontend/ui.md` (without writing UI code) with the sage/ivory palette (
 
 ### What you got
 Enforced strict mobile responsive rules (`< 768px` card views instead of wide tables, `2.75rem` touch targets, sticky action bars, full-screen modals, compact charts) in `frontend/ui.md` and audited all screens against backend APIs and `README.md`—documenting and resolving 6 backend-frontend alignment edge cases (e.g., `status=Rejected` returning `Draft` rows, client-side line subtotals, vendor free-text vs catalog toggle, `All Submitted` assignment lookup, optimistic `version` `409` handling, and alert badge refresh).
+
+### Prompt 34
+> make such that when an item is rejected, then it is shown to the requester as rejected and the user can edit these value like he can edit if the request is in draft. fundamentally, rejected and draft will tags but will do the same purpose, allow the user oto edit and resubmit. change the code accoringly cascading where the changes ripple down
+
+### What you got
+Updated `workflow.js` (`rejectRequisition` sets `status = 'Rejected'`, `submitRequisition` accepts `Draft` or `Rejected` and logs actual `old_status`), `requisition.js` (`assertEditableAndUnarchived` allows `Draft`/`Rejected` edits/lines; simplified `listRequisitions` status filter), `docs/postman-guide.md`, `frontend/ui.md`, `brief.md`, and logged Decision 4 (`Later reversed`) in `docs/decisions.md`.

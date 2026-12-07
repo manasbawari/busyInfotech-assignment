@@ -48,13 +48,13 @@ function assertCanView(reqRow, user) {
   }
 }
 
-function assertDraftAndUnarchived(reqRow, actionLabel) {
+function assertEditableAndUnarchived(reqRow, actionLabel) {
   if (reqRow.is_archived) {
     throw new ValidationError(`Archived requisitions cannot be ${actionLabel}; restore it first`);
   }
-  if (reqRow.status !== 'Draft') {
+  if (reqRow.status !== 'Draft' && reqRow.status !== 'Rejected') {
     throw new ValidationError(
-      `Cannot ${actionLabel} while status is ${reqRow.status}; only Draft requisitions are editable`
+      `Cannot ${actionLabel} while status is ${reqRow.status}; only Draft or Rejected requisitions are editable`
     );
   }
 }
@@ -215,7 +215,7 @@ export async function updateRequisition(user, requisitionId, payload) {
     if (payload.version !== undefined && Number(payload.version) !== reqRow.version) {
       throw new ConflictError('Requisition was modified by another request; please reload');
     }
-    assertDraftAndUnarchived(reqRow, 'edited');
+    assertEditableAndUnarchived(reqRow, 'edited');
 
     const title = payload.title !== undefined ? String(payload.title).trim() : reqRow.title;
     if (!title) {
@@ -306,22 +306,8 @@ export async function listRequisitions(user, query = {}) {
     if (!VALID_STATUSES.includes(query.status)) {
       throw new ValidationError(`Invalid status filter: ${query.status}`);
     }
-    if (query.status === 'Rejected') {
-      conditions.push(`(
-        r.status = 'Rejected' OR (
-          r.status = 'Draft' AND (
-            SELECT rt.new_status
-            FROM requisition_timeline rt
-            WHERE rt.requisition_id = r.id AND rt.event_type = 'status_change'
-            ORDER BY rt.created_at DESC
-            LIMIT 1
-          ) = 'Rejected'
-        )
-      )`);
-    } else {
-      params.push(query.status);
-      conditions.push(`r.status = $${params.length}`);
-    }
+    params.push(query.status);
+    conditions.push(`r.status = $${params.length}`);
   }
 
   if (query.departmentId) {
@@ -513,7 +499,7 @@ export async function addLineItem(user, requisitionId, payload) {
 
     const reqRow = rows[0];
     assertRequesterOwner(reqRow, user);
-    assertDraftAndUnarchived(reqRow, 'modified with new line items');
+    assertEditableAndUnarchived(reqRow, 'modified with new line items');
 
     const line = await resolveLinePayloadTx(client, payload);
     const { rows: inserted } = await client.query(
@@ -543,7 +529,7 @@ export async function updateLineItem(user, requisitionId, lineId, payload) {
 
     const reqRow = rows[0];
     assertRequesterOwner(reqRow, user);
-    assertDraftAndUnarchived(reqRow, 'modified');
+    assertEditableAndUnarchived(reqRow, 'modified');
 
     const { rows: existingLines } = await client.query(
       'SELECT * FROM requisition_lines WHERE id = $1 AND requisition_id = $2',
@@ -607,7 +593,7 @@ export async function deleteLineItem(user, requisitionId, lineId) {
 
     const reqRow = rows[0];
     assertRequesterOwner(reqRow, user);
-    assertDraftAndUnarchived(reqRow, 'modified');
+    assertEditableAndUnarchived(reqRow, 'modified');
 
     const { rowCount } = await client.query(
       'DELETE FROM requisition_lines WHERE id = $1 AND requisition_id = $2',

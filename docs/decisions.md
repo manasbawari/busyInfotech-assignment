@@ -25,9 +25,9 @@ below, not necessarily the last one; add a **Later reversed:** line to whichever
 
 ## Decision 4
 
-- **Chose:**
-- **Rejected:**
-- **Why:**
+- **Chose:** Persist `requisitions.status = 'Rejected'` upon rejection and allow both `Draft` and `Rejected` statuses identical edit, line-item, and submit/resubmit rights.
+- **Rejected:** Resetting `requisitions.status` immediately back to `'Draft'` on rejection.
+- **Why / Later reversed:** Initially reset status to `'Draft'` on rejection per Goal #4 phrasing ("returns the requisition to Draft"), which hid the `Rejected` badge from requesters and required a timeline subquery for `?status=Rejected`. Reversed so `Rejected` stays visible as an actionable editable state alongside `Draft`.
 
 ## Decision 5
 

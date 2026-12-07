@@ -224,7 +224,7 @@
 ```
 
 ### 3.4 `PATCH /api/requisitions/:id`
-- **Auth:** Bearer JWT (`requester` owner only; `Draft` & unarchived only)
+- **Auth:** Bearer JWT (`requester` owner only; `Draft` or `Rejected` & unarchived only)
 - **Payload:** (all fields optional)
 ```json
 { "title": "Q4 Carbide Tooling", "needed_by_date": "2026-12-25", "version": 2 }
@@ -251,7 +251,7 @@
 ```
 
 ### 3.7 `POST /api/requisitions/:id/lines`
-- **Auth:** Bearer JWT (`requester` owner only; `Draft` & unarchived only)
+- **Auth:** Bearer JWT (`requester` owner only; `Draft` or `Rejected` & unarchived only)
 - **Payload:** (`catalog_item_id` or manual `description` + `unit_price`)
 ```json
 { "description": "Safety Goggles", "ordered_qty": 5, "unit_price": "15.00" }
@@ -265,7 +265,7 @@
 ```
 
 ### 3.8 `PATCH /api/requisitions/:id/lines/:lineId`
-- **Auth:** Bearer JWT (`requester` owner only; `Draft` & unarchived only)
+- **Auth:** Bearer JWT (`requester` owner only; `Draft` or `Rejected` & unarchived only)
 - **Payload:**
 ```json
 { "ordered_qty": 8, "unit_price": "14.00" }
@@ -279,7 +279,7 @@
 ```
 
 ### 3.9 `DELETE /api/requisitions/:id/lines/:lineId`
-- **Auth:** Bearer JWT (`requester` owner only; `Draft` & unarchived only)
+- **Auth:** Bearer JWT (`requester` owner only; `Draft` or `Rejected` & unarchived only)
 - **Payload:** None
 - **Returns (`200`):**
 ```json
@@ -338,7 +338,7 @@ ID,Title,Vendor,Department,Total,Needed By Date
 ```
 
 ### 4.4 `POST /api/workflow/:id/submit`
-- **Auth:** Bearer JWT (`requester` owner only; `Draft` with ≥1 line)
+- **Auth:** Bearer JWT (`requester` owner only; `Draft` or `Rejected` with ≥1 line)
 - **Payload:**
 ```json
 { "version": 8 }
@@ -368,7 +368,7 @@ ID,Title,Vendor,Department,Total,Needed By Date
 ```
 - **Returns (`200`):**
 ```json
-{ "requisition": { "id": "<req_uuid>", "status": "Draft", "version": 11 } }
+{ "requisition": { "id": "<req_uuid>", "status": "Rejected", "version": 11 } }
 ```
 
 ### 4.7 `POST /api/workflow/bulk-approve`

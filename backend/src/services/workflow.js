@@ -42,9 +42,10 @@ export async function submitRequisition(user, requisitionId, expectedVersion) {
     checkVersion(reqRow, expectedVersion);
     assertNotArchived(reqRow);
 
-    if (reqRow.status !== 'Draft') {
+    const oldStatus = reqRow.status;
+    if (oldStatus !== 'Draft' && oldStatus !== 'Rejected') {
       throw new ValidationError(
-        `Cannot submit requisition from status ${reqRow.status}; only Draft requisitions can be submitted`
+        `Cannot submit requisition from status ${oldStatus}; only Draft or Rejected requisitions can be submitted`
       );
     }
 
@@ -68,8 +69,8 @@ export async function submitRequisition(user, requisitionId, expectedVersion) {
 
     await client.query(
       `INSERT INTO requisition_timeline (requisition_id, actor_id, event_type, old_status, new_status)
-       VALUES ($1, $2, 'status_change', 'Draft', 'Submitted')`,
-      [requisitionId, user.id]
+       VALUES ($1, $2, 'status_change', $3, 'Submitted')`,
+      [requisitionId, user.id, oldStatus]
     );
 
     return updated[0];
@@ -220,9 +221,10 @@ export async function rejectRequisition(user, requisitionId, reason, expectedVer
       );
     }
 
+    // Rejection logs Submitted -> Rejected with reason and keeps status 'Rejected' (editable like Draft)
     const { rows: updated } = await client.query(
       `UPDATE requisitions
-       SET status = 'Draft', version = version + 1
+       SET status = 'Rejected', version = version + 1
        WHERE id = $1
        RETURNING *`,
       [requisitionId]

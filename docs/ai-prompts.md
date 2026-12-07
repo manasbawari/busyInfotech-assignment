@@ -203,3 +203,9 @@ Expanded `docs/postman-guide.md` with dedicated request/response JSON sections f
 
 ### What you got
 Audited all 37 documented endpoints in `docs/postman-guide.md` against the backend controllers/services and `README.md`/`brief.md` specs. Caught and fixed a `node-postgres` DATE serialization bug in `backend/src/db/pool.js` (`types.setTypeParser(1082, (val) => val)`) so `needed_by_date` and `week_start` serialize as exact `'YYYY-MM-DD'` strings matching the guide instead of UTC-shifted timestamps.
+
+### Prompt 30
+> test the backend routes by creating demo users in the db using routes and performing the operation from both "requester" and "approver" from the console. use the backend routes and perform and check the operations and features
+
+### What you got
+Added `POST /api/auth/register` (`services/auth.js`, `controllers/auth.js`, `routes/auth.js`, `docs/postman-guide.md`), started the Express server, and ran an end-to-end console test script exercising all requester and approver routes and features against live PostgreSQL.

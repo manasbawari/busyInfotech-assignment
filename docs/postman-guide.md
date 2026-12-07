@@ -16,7 +16,21 @@
 { "status": "ok", "database": "connected" }
 ```
 
-### 1.2 `POST /api/auth/login`
+### 1.2 `POST /api/auth/register`
+- **Auth:** None
+- **Payload:** (`role`: `"requester"` or `"approver"`; `approval_limit` ignored/0 for requesters)
+```json
+{ "email": "requester@company.com", "password": "password123", "name": "Alex", "role": "requester", "approval_limit": "0.00" }
+```
+- **Returns (`201`):**
+```json
+{
+  "token": "<jwt>",
+  "user": { "id": "<uuid>", "email": "requester@company.com", "name": "Alex", "role": "requester", "approval_limit": "0.00", "created_at": "..." }
+}
+```
+
+### 1.3 `POST /api/auth/login`
 - **Auth:** None
 - **Payload:**
 ```json

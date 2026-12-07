@@ -209,3 +209,22 @@ Audited all 37 documented endpoints in `docs/postman-guide.md` against the backe
 
 ### What you got
 Added `POST /api/auth/register` (`services/auth.js`, `controllers/auth.js`, `routes/auth.js`, `docs/postman-guide.md`), started the Express server, and ran an end-to-end console test script exercising all requester and approver routes and features against live PostgreSQL.
+
+### Prompt 31
+> initialise frontend folder with react vite. do not start code for the frontend ui of the project yet, instead, create a ui.md in the frontend folder describing the pages, sub pages, navbar option, buttons, styling, font (size and style consistency rules), color theme, etc.
+> the ui.md file must define how will the screen look and feature for particular role according to the requirements stated in the project brief.
+
+### What you got
+Initialized `frontend/` (`package.json`, `vite.config.js` with `/api` proxy, `index.html`, installed React/Router/Vite dependencies) without writing UI components yet, and created `frontend/ui.md` specifying theme colors, font scale, button/mobile rules, navbar options, and role-specific behavior across all 7 screens.
+
+### Prompt 32
+> use this color theme (add a black color as well )and use icons from flaticons and material ui librarry for components. also to maintain font size uniformity, use a standard font size and then use rem to increase of decrease the font size according to that font size, this also allows to increase the font size of whole document at once by just increasing th font of a single field. do not code anything yet just add these rules in ui.md
+
+### What you got
+Updated `frontend/ui.md` (without writing UI code) with the sage/ivory palette (`#F0F4E1`, `#E0E4D7`, `#C4D6C1`, `#B2C8B4`, `#A1B2A8`) + charcoal black (`#111613`), Material UI (`@mui/material`) + Flaticon (`@flaticon/flaticon-uicons`) rules, and root `html` `font-size` + strict `rem` scaling rules.
+
+### Prompt 33
+> enforce a mobile responsive ui rules in the ui.md file, verify the features and components according to the backend responses that are going to be renered and according to the readme.md project requirements. tell me if there are any discrepencies and backend-forntend-project conflict that you finds
+
+### What you got
+Enforced strict mobile responsive rules (`< 768px` card views instead of wide tables, `2.75rem` touch targets, sticky action bars, full-screen modals, compact charts) in `frontend/ui.md` and audited all screens against backend APIs and `README.md`—documenting and resolving 6 backend-frontend alignment edge cases (e.g., `status=Rejected` returning `Draft` rows, client-side line subtotals, vendor free-text vs catalog toggle, `All Submitted` assignment lookup, optimistic `version` `409` handling, and alert badge refresh).

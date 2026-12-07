@@ -167,3 +167,21 @@ Added `asyncHandler` to `backend/src/errors/AppError.js` and created all 5 contr
 
 ### What you got
 Created all 5 routers under `backend/src/routes/` (`auth`, `requisition`, `workflow`, `dashboard`, `catalog`) with static-before-param ordering, `requireAuth`/`requireRole` guards, and wired them into `backend/server.js`. Aligned `requisition.js` naming in `docs/plan.md`.
+
+### Prompt 24
+> review the code till now and its connectedness and correctness. also recommend the step by step module creation order
+
+### What you got
+Verified ESM import connectedness across all 5 backend route/controller/service trees (`exit code 0`), audited logic/edge cases (noted `status=Rejected` filter behavior and missing demo users until `seed.js`), and laid out the remaining 6-step build order for backend verification and frontend modules.
+
+### Prompt 25
+> check for any remaining files in the backend folder before we more to frontend except seed file
+
+### What you got
+Audited `backend/` against `docs/plan.md`: all planned `src/` files exist except `seed.js` (deferred). Created missing `backend/.env.example` and flagged one backend API gap needed by frontend Goal #6 (an endpoint to list requisition owners for the Owner filter dropdown).
+
+### Prompt 26
+> deffer the use of env.example and use .env iitself. fill the architecture for the communication btw backend and db
+
+### What you got
+Removed `backend/.env.example`, updated `docs/plan.md` to use `.env` directly, and filled `docs/architecture.md` with the backend↔PostgreSQL communication model (`pg.Pool`, `withTransaction`, `SELECT FOR UPDATE`, `version`, PG error mapping) and the end-to-end `POST /api/workflow/:id/approve` request path.

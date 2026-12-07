@@ -18,7 +18,7 @@
 
 ### Backend (`backend/`)
 - `backend/package.json` — Dependencies (`express`, `pg`, `jsonwebtoken`, `bcryptjs`, `cors`, `dotenv`) and run scripts.
-- `backend/.env.example` — Backend env template (`PORT`, `DATABASE_URL`, `JWT_SECRET`, `CORS_ORIGIN`).
+- `backend/.env` — Gitignored local backend environment config (`PORT`, `DATABASE_URL`, `JWT_SECRET`, `CORS_ORIGIN`; `.env.example` deferred).
 - `backend/server.js` — Express entry point configuring CORS, JSON parsing, routes, and centralized error handling.
 - `backend/src/db/pool.js` — PostgreSQL connection pool and shared transactional execution helper.
 - `backend/src/db/schema.sql` — DDL for all 13 tables, `CHECK` constraints, indexes, and append-only triggers.
@@ -45,7 +45,7 @@
 ### Frontend (`frontend/`)
 - `frontend/package.json` — Frontend dependencies (`react`, `react-dom`, `react-router-dom`) and Vite scripts.
 - `frontend/vite.config.js` — Vite configuration including local `/api` proxy to the backend.
-- `frontend/.env.example` — Frontend env template (`VITE_API_URL`).
+- `frontend/.env` — Gitignored frontend environment config (`VITE_API_URL`; `.env.example` deferred).
 - `frontend/index.html` — Root HTML document with mobile viewport configuration.
 - `frontend/src/main.jsx` — React DOM entry point wrapping the app with router and auth provider.
 - `frontend/src/App.jsx` — Application routes, role-aware guards, and main layout shell.

@@ -1,16 +1,17 @@
 # Architecture
 
-Answer each of these, in your own words, once the system has taken real shape. *(Initial stack baseline recorded below; expand with exact routes, request path, and omissions as the build progresses.)*
-
-- **What are the moving pieces, and how do they talk to each other?**
-  - **Frontend (`React + Vite + CSS`):** Single-page web application communicating with the backend over HTTPS/JSON REST endpoints, sending a JWT `Authorization: Bearer <token>` header on authenticated requests.
-  - **Backend (`Node.js + Express + JWT`):** REST API server enforcing authentication, role/ownership checks, exact decimal approval limits, lifecycle state transitions, server-side search/filter/pagination, CSV generation, and immutable timeline writes.
-  - **Database (`PostgreSQL`):** Primary relational store holding users, requisitions, line items, assigned approvers, immutable timeline events, overdue alert dismissals, vendor catalog items, and quarterly department budgets.
-- **Where does each piece run?**
-  - Frontend runs in the user's browser (to be hosted on a static/SPA free-tier host).
-  - Backend Express API runs on a Node.js server (to be hosted on a free-tier web service).
-  - PostgreSQL runs on a managed database service (connected via environment variable `DATABASE_URL`).
-- **What is the request path for one representative user action, end to end?**
-  - *(To be documented once core endpoints are implemented.)*
-- **What did you decide *not* to build, and why?**
-  - *(To be documented as scope trade-offs are made during implementation.)*
+- **Moving pieces & how they talk:**
+  - **Frontend (`React + Vite + CSS`):** SPA calling Express REST endpoints over HTTPS/JSON with `Authorization: Bearer <token>`.
+  - **Backend (`Node.js + Express + JWT`):** Modular `routes → controllers → services` layer enforcing auth, role/limit rules, server totals, CSV export, and state transitions.
+  - **Backend ↔ Database (`pg.Pool` + PostgreSQL):** `backend/src/db/pool.js` reads `DATABASE_URL`/`DB_SSL` from `.env` (`SELECT 1` verified on startup & `/api/health`). Reads use parameterized `pool.query`; writes use `withTransaction` (`BEGIN`/`COMMIT`/`ROLLBACK`) with `SELECT ... FOR UPDATE` + `version` checks. DB `CHECK`/`ON DELETE RESTRICT` and `prevent_history_mutation` triggers enforce constraints and append-only history, mapped to HTTP `400`/`403`/`409` by `AppError.js`.
+- **Where each piece runs:**
+  - Frontend in browser (static/SPA host); Express API on Node.js host (`PORT=3000`); PostgreSQL on managed DB host.
+- **Representative request path (`POST /api/workflow/:id/approve`):**
+  1. Client sends `POST /api/workflow/:id/approve` with Bearer JWT and optional `{ version }`.
+  2. `requireAuth` (`middleware/auth.js`) verifies JWT and loads live `role`/`approval_limit` from `users`; `requireRole('approver')` checks role.
+  3. `controllers/workflow.js` invokes `services/workflow.js#approveRequisition` inside `asyncHandler`.
+  4. `withTransaction` locks `requisitions` (`FOR UPDATE`), verifies `version`, `is_archived = false`, `status = 'Submitted'`, `requisition_approvers` assignment, and integer-cent `total_amount <= approval_limit`.
+  5. On pass: updates `status = 'Approved'`, increments `version`, appends `requisition_timeline`, commits, and returns `200 { requisition }`. On limit exceeded: rolls back, routes to a higher approver, and throws `403` handled by `errorHandler`.
+- **Decided *not* to build & why:**
+  - **ORM:** Raw parameterized `pg` keeps `FOR UPDATE` locking, exact `NUMERIC` aggregations, and server-side filtering explicit without abstraction overhead.
+  - **Excluded stretch items (#1, #3, #5, #6, #7, #9):** Deferred to protect quality on the 10 core goals and Stretch #2, #4, #8.

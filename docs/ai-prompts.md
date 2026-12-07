@@ -234,3 +234,9 @@ Enforced strict mobile responsive rules (`< 768px` card views instead of wide ta
 
 ### What you got
 Updated `workflow.js` (`rejectRequisition` sets `status = 'Rejected'`, `submitRequisition` accepts `Draft` or `Rejected` and logs actual `old_status`), `requisition.js` (`assertEditableAndUnarchived` allows `Draft`/`Rejected` edits/lines; simplified `listRequisitions` status filter), `docs/postman-guide.md`, `frontend/ui.md`, `brief.md`, and logged Decision 4 (`Later reversed`) in `docs/decisions.md`.
+
+### Prompt 35
+> thoroughly re check the ui.md for both role based screensaccording to the features as per project details and ui rules like a professonal ui/ux developer focusing on easy identificationa and segregation/ clumping together of features that relate together only
+
+### What you got
+Refined `frontend/ui.md` from a UI/UX standpoint: grouped Navbar into 3 role-aware clusters (with `My Requisitions` vs `All Requisitions` labels and high-contrast role chips), organized `RequisitionDetailPage` into 4 segregated functional zones (Header/Actions, Metadata+Lines, Governance/Approvers with limit-fit hint, Filterable Immutable Timeline), added `Within Limit`/`Over Limit` + `Assigned`/`Unassigned` triage badges on `ApprovalsQueuePage`, separated Catalog vs Quarterly Budgets cleanly, and linked Dashboard KPIs to filtered targets.

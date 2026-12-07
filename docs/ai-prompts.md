@@ -197,3 +197,9 @@ Created `docs/postman-guide.md` covering all endpoints across `/api/health`, `/a
 
 ### What you got
 Expanded `docs/postman-guide.md` with dedicated request/response JSON sections for all 37 individual endpoints, and audited every core + stretch requirement against backend code—adding `GET /api/auth/owners` (for Goal #6 Owner filter dropdown) and updating `GET /api/requisitions?status=Rejected` to match requisitions whose latest status transition was `Rejected` (returned to `Draft`).
+
+### Prompt 29
+> verify the results from the postman testing guide docs with the expected results according to the project, check if all the requests are returning the intended response.
+
+### What you got
+Audited all 37 documented endpoints in `docs/postman-guide.md` against the backend controllers/services and `README.md`/`brief.md` specs. Caught and fixed a `node-postgres` DATE serialization bug in `backend/src/db/pool.js` (`types.setTypeParser(1082, (val) => val)`) so `needed_by_date` and `week_start` serialize as exact `'YYYY-MM-DD'` strings matching the guide instead of UTC-shifted timestamps.

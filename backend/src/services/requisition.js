@@ -306,8 +306,22 @@ export async function listRequisitions(user, query = {}) {
     if (!VALID_STATUSES.includes(query.status)) {
       throw new ValidationError(`Invalid status filter: ${query.status}`);
     }
-    params.push(query.status);
-    conditions.push(`r.status = $${params.length}`);
+    if (query.status === 'Rejected') {
+      conditions.push(`(
+        r.status = 'Rejected' OR (
+          r.status = 'Draft' AND (
+            SELECT rt.new_status
+            FROM requisition_timeline rt
+            WHERE rt.requisition_id = r.id AND rt.event_type = 'status_change'
+            ORDER BY rt.created_at DESC
+            LIMIT 1
+          ) = 'Rejected'
+        )
+      )`);
+    } else {
+      params.push(query.status);
+      conditions.push(`r.status = $${params.length}`);
+    }
   }
 
   if (query.departmentId) {

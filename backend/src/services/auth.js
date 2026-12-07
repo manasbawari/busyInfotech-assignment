@@ -57,3 +57,13 @@ export async function getProfile(userId) {
   }
   return rows[0];
 }
+
+export async function listOwners() {
+  const { rows } = await pool.query(
+    `SELECT id, name, email
+     FROM users
+     WHERE role = 'requester'
+     ORDER BY name ASC`
+  );
+  return rows;
+}

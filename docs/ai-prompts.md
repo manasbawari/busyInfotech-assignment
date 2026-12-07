@@ -185,3 +185,15 @@ Audited `backend/` against `docs/plan.md`: all planned `src/` files exist except
 
 ### What you got
 Removed `backend/.env.example`, updated `docs/plan.md` to use `.env` directly, and filled `docs/architecture.md` with the backend↔PostgreSQL communication model (`pg.Pool`, `withTransaction`, `SELECT FOR UPDATE`, `version`, PG error mapping) and the end-to-end `POST /api/workflow/:id/approve` request path.
+
+### Prompt 27
+> create a postman testing guide .md file which will show the urls, get/post, expected request response format and token required or not , accoriding to the backend structure and all the files communication
+
+### What you got
+Created `docs/postman-guide.md` covering all endpoints across `/api/health`, `/api/auth`, `/api/catalog`, `/api/requisitions`, `/api/workflow`, and `/api/dashboard` with HTTP methods, JWT/role requirements, query/body formats, expected responses, and an E2E test sequence.
+
+### Prompt 28
+> the postman testing gide must have all the routes individual testing route, it should show what does each route is sent with payload or json and what is returned. focus thoroughly on the results and simultaneioulsy check that all the feature logic are implemented in the backend code
+
+### What you got
+Expanded `docs/postman-guide.md` with dedicated request/response JSON sections for all 37 individual endpoints, and audited every core + stretch requirement against backend code—adding `GET /api/auth/owners` (for Goal #6 Owner filter dropdown) and updating `GET /api/requisitions?status=Rejected` to match requisitions whose latest status transition was `Rejected` (returned to `Draft`).

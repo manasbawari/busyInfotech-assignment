@@ -10,3 +10,8 @@ export const getProfile = asyncHandler(async (req, res) => {
   const user = await authService.getProfile(req.user.id);
   res.json({ user });
 });
+
+export const listOwners = asyncHandler(async (_req, res) => {
+  const owners = await authService.listOwners();
+  res.json({ owners });
+});

@@ -16,14 +16,16 @@ request can take up to a minute.>
 
 | Role | Email | Password |
 |------|-------|----------|
-| <role 1> | | |
-| <role 2> | | |
+| Requester (Alex) | `demo.req1@company.com` | `Password123!` |
+| Requester (Sam) | `demo.req2@company.com` | `Password123!` |
+| Approver ($500.00 Limit) | `demo.app1@company.com` | `Password123!` |
+| Approver ($5,000.00 Limit) | `demo.app2@company.com` | `Password123!` |
 
 ## Stack
 
 | Layer | What you used | Why |
 |-------|---------------|-----|
-| Frontend | React, Vite, CSS | Fast SPA development with direct, lightweight styling and responsive mobile layout control |
+| Frontend | React, Vite, Material UI, Recharts, Flaticon, CSS | Fast SPA with responsive MUI cards, interactive Recharts charts, Flaticon icons, and root `rem` scaling |
 | Backend | Node.js, Express, JWT | Simple REST API structure with stateless token auth and explicit server-side role/limit middleware |
 | Database | PostgreSQL | Relational integrity for requisitions/lines/M:N approvers, exact `NUMERIC` decimals, and append-only audit logs |
 | Hosting | *(TBD)* | *(To be filled once deployed to free-tier hosting)* |

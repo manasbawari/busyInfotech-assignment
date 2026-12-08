@@ -1,0 +1,84 @@
+/* Single root font-size control: changing this value scales the entire app via rem */
+html {
+  font-size: 16px;
+}
+
+:root {
+  --bg: #faf8f4;
+  --limestone: #efe8dd;
+  --surface: #efe8dd;
+  --surface-elevated: #ffffff;
+  --clay: #b8775a;
+  --olive: #5f6b4e;
+  --ink: #1f2326;
+  --brass: #b08d57;
+  --border: #d5cbbd;
+  --text: #1f2326;
+  --text-muted: #545b61;
+  --danger: #dc2626;
+  --danger-dark: #b91c1c;
+  --success: #5f6b4e;
+  --warning: #b08d57;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.page-shell {
+  max-width: 77.5rem;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 4.5rem;
+}
+
+@media (min-width: 768px) {
+  .page-shell {
+    padding: 1.75rem 1.5rem 3rem;
+  }
+}
+
+.sticky-mobile-bar {
+  position: sticky;
+  bottom: 0;
+  z-index: 20;
+  background-color: var(--surface);
+  border-top: 1px solid var(--border);
+  padding: 0.75rem 1rem;
+  margin: 1rem -1rem -4.5rem;
+  box-shadow: 0 -0.25rem 0.75rem rgba(31, 35, 38, 0.1);
+}
+
+@media (min-width: 768px) {
+  .sticky-mobile-bar {
+    position: static;
+    margin: 0;
+    padding: 0;
+    border-top: none;
+    background-color: transparent;
+    box-shadow: none;
+  }
+}
+
+.fi {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}

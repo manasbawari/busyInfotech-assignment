@@ -240,3 +240,23 @@ Updated `workflow.js` (`rejectRequisition` sets `status = 'Rejected'`, `submitRe
 
 ### What you got
 Refined `frontend/ui.md` from a UI/UX standpoint: grouped Navbar into 3 role-aware clusters (with `My Requisitions` vs `All Requisitions` labels and high-contrast role chips), organized `RequisitionDetailPage` into 4 segregated functional zones (Header/Actions, Metadata+Lines, Governance/Approvers with limit-fit hint, Filterable Immutable Timeline), added `Within Limit`/`Over Limit` + `Assigned`/`Unassigned` triage badges on `ApprovalsQueuePage`, separated Catalog vs Quarterly Budgets cleanly, and linked Dashboard KPIs to filtered targets.
+
+### Prompt 36
+> create the step by step ui screens now breaking each screens into components, segregate the components if they are usuable, if they are specific to a requeseter or approver, if they are individual pages, etc create the fronednf code and structure like a professional frontend deveoper
+
+### What you got
+Installed `@mui/material`, `@emotion/react`, `@emotion/styled`, and `@flaticon/flaticon-uicons`, and built the complete segregated React frontend (`theme/`, `styles/global.css`, `utils/format.js`, `api/client.js`, `context/AuthContext.jsx`, `components/common/`, `components/requester/`, `components/approver/`, and all 7 `pages/`), plus updated `docs/plan.md` and Decision 5 in `docs/decisions.md`.
+
+### Prompt 37
+> put the demo credentials that you had initially setup in the submission.md
+
+### What you got
+Populated the **Demo credentials** table in `SUBMISSION.md` with the 4 demo accounts (`demo.req1@company.com`, `demo.req2@company.com`, `demo.app1@company.com`, `demo.app2@company.com`) and updated the Frontend stack row to include Material UI and Flaticon.
+
+### Prompt 38
+> chanage the color pallete to be this, use a light background with color filled cards to make it look professional, also use standard colors like red for any critical operational button
+> also optimise the react code to use useeffect, useref etc to optimse for query fetching.
+> also change to charts to use from recharts.
+
+### What you got
+Installed `recharts` (`2.13.3`), updated the theme to Limestone (`#EFE8DD`), Clay (`#B8775A`), Olive (`#5F6B4E`), Ink (`#1F2326`), Brass (`#B08D57`) on a `#FAF8F4` light canvas with color-filled cards and `#DC2626` red critical buttons, switched `DashboardPage` charts to Recharts, and optimized query fetching across all pages using `AbortController`, `useRef` caches, 300ms search debouncing, and separated static vs dynamic `useEffect` hooks.

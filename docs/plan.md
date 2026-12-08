@@ -43,23 +43,18 @@
 - `backend/src/routes/catalog.js` — Mounts vendor catalog and quarterly budget endpoints to `controllers/catalog.js`.
 
 ### Frontend (`frontend/`)
-- `frontend/package.json` — Frontend dependencies (`react`, `react-dom`, `react-router-dom`) and Vite scripts.
-- `frontend/vite.config.js` — Vite configuration including local `/api` proxy to the backend.
-- `frontend/.env` — Gitignored frontend environment config (`VITE_API_URL`; `.env.example` deferred).
-- `frontend/index.html` — Root HTML document with mobile viewport configuration.
-- `frontend/src/main.jsx` — React DOM entry point wrapping the app with router and auth provider.
-- `frontend/src/App.jsx` — Application routes, role-aware guards, and main layout shell.
-- `frontend/src/api/client.js` — Fetch wrapper attaching JWT bearer tokens and normalizing API errors.
-- `frontend/src/context/AuthContext.jsx` — Auth state, login/logout persistence, and current user role/limit context.
-- `frontend/src/styles/global.css` — Design tokens, tables, badges, forms, and mobile-responsive approval styles (Stretch #8).
-- `frontend/src/components/Navbar.jsx` — Responsive navigation bar displaying the live overdue alert count badge.
-- `frontend/src/components/LineItemsEditor.jsx` — Line-item table with vendor catalog picker (Stretch #2) and post-submit read-only lock.
-- `frontend/src/components/TimelinePanel.jsx` — Chronological immutable feed of status changes, receipts, and comments with comment input.
-- `frontend/src/components/ReceiptModal.jsx` — Modal to record per-line delivery quantities without exceeding ordered quantities.
-- `frontend/src/pages/LoginPage.jsx` — Email/password sign-in view with demo account reference.
-- `frontend/src/pages/DashboardPage.jsx` — Headline metrics, status/department breakdowns, 8-week chart, and quarterly budget progress (Stretch #4).
-- `frontend/src/pages/RequisitionsPage.jsx` — Unified list with server-side search, filters, sorting, pagination, and open-commitments CSV export.
-- `frontend/src/pages/ApprovalsQueuePage.jsx` — Approver queues (all Submitted vs assigned) with mobile approval cards (Stretch #8) and bulk-approve bar/report.
-- `frontend/src/pages/RequisitionDetailPage.jsx` — Single requisition view handling Draft edits, eligible approvers, lifecycle actions, date extension, receipts, and timeline.
-- `frontend/src/pages/AlertsPage.jsx` — Overdue requisitions alert list with per-approver dismiss controls.
-- `frontend/src/pages/CatalogBudgetsPage.jsx` — Vendor catalog management (Stretch #2) and quarterly department budget view (Stretch #4).
+- `frontend/package.json` — Dependencies (`react`, `react-dom`, `react-router-dom`, `@mui/material`, `@emotion/*`, `@flaticon/flaticon-uicons`) and Vite scripts.
+- `frontend/vite.config.js` — Vite configuration including local `/api` proxy to backend port `3000`.
+- `frontend/index.html` — Root HTML document with mobile viewport and `Inter` font.
+- `frontend/ui.md` — UI specification defining palette, root `rem` scaling, mobile `< 768px` rules, and role-segregated screen layouts.
+- `frontend/src/main.jsx` — React DOM entry point importing Flaticon CSS and `global.css`.
+- `frontend/src/App.jsx` — ThemeProvider, AuthProvider, router, and role-guarded routes.
+- `frontend/src/theme/muiTheme.js` — Material UI theme matching sage/charcoal palette and `rem` typography scale.
+- `frontend/src/styles/global.css` — Single root `html { font-size: 16px }`, CSS variables, `tabular-nums`, and sticky mobile bar rules.
+- `frontend/src/utils/format.js` — Currency formatting, exact cent line multiplication, and fiscal quarter helpers.
+- `frontend/src/api/client.js` — Fetch wrapper attaching JWT bearer tokens and normalizing API/CSV responses.
+- `frontend/src/context/AuthContext.jsx` — Auth state, login/register/logout handlers, and live overdue alert count state.
+- `frontend/src/components/common/` — Shared reusable UI: `Icon.jsx`, `StatusBadge.jsx`, `Navbar.jsx`, `LineItemsEditor.jsx`, `TimelinePanel.jsx`.
+- `frontend/src/components/requester/` — Requester-only controls: `RequesterActionsBar.jsx`.
+- `frontend/src/components/approver/` — Approver-only controls: `EligibleApproversPanel.jsx`, `ApproverActionsBar.jsx`, `RejectDialog.jsx`, `ExtendDateDialog.jsx`, `ReceiptModal.jsx`, `BulkApproveBar.jsx`.
+- `frontend/src/pages/` — 7 individual route screens (`LoginPage.jsx`, `DashboardPage.jsx`, `RequisitionsPage.jsx`, `RequisitionDetailPage.jsx`, `ApprovalsQueuePage.jsx`, `AlertsPage.jsx`, `CatalogBudgetsPage.jsx`).

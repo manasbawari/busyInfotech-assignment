@@ -1,13 +1,14 @@
 # Frontend UI Specification (`ui.md`)
 
 ## 1. Visual Theme, Component Library, Colors & Styling Rules
-- **Component & Icon Libraries:** **Material UI (`@mui/material`)** via a shared `ThemeProvider` + **Flaticon** (`@flaticon/flaticon-uicons`, `fi fi-rr-*`) icons across navigation, buttons, KPIs, badges, modals, and timeline events.
-- **Design Direction:** Clean botanical/industrial sage-and-charcoal procurement UI—crisp tabular hierarchy, `1px solid` borders, clear visual zoning, zero clutter.
+- **Component & Icon Libraries:** **Material UI (`@mui/material`)** via a shared `ThemeProvider`, **Recharts (`recharts`)** for Dashboard charts, and **Flaticon** (`@flaticon/flaticon-uicons`, `fi fi-rr-*`) icons across navigation, buttons, KPIs, badges, modals, and timeline events.
+- **Design Direction:** Light `#FAF8F4` canvas with Limestone (`#EFE8DD`) color-filled cards, palette-filled KPI cards, and crisp contrast.
 - **Color Palette (CSS Variables & MUI Theme):**
-  - **Swatches:** `#F0F4E1` (cream-ivory), `#E0E4D7` (warm sage-stone), `#C4D6C1` (light sage), `#B2C8B4` (medium sage), `#A1B2A8` (muted slate-sage), `#111613` (charcoal black).
-  - **Surfaces & Contrast:** `--bg: #F0F4E1`, `--surface: #FFFFFF`, `--surface-muted: #E0E4D7`, `--sage-light: #C4D6C1`, `--sage-mid: #B2C8B4`, `--border: #A1B2A8`. All primary text uses `--black: #111613` (>11:1 contrast on light surfaces); dark headers/CTAs use `#111613` background with `#F0F4E1` text.
-  - **Actions:** `--primary: #111613`, `--text-muted: #424B45`, `--danger: #B91C1C`, `--success: #047857`, `--warning: #B45309`.
-  - **Status Badges:** `Draft` (`#424B45`/`#E0E4D7`), `Submitted` (`#B45309`/`#FEF3C7`), `Approved` (`#047857`/`#C4D6C1`), `Rejected` (`#B91C1C`/`#FEE2E2`), `Ordered` (`#111613`/`#B2C8B4`), `Received` (`#0F766E`/`#CCFBF1`), `Overdue` (`#DC2626`/`#FEE2E2` + solid border), `Archived` (`#424B45`/`#E0E4D7` dashed border).
+  - **Swatches:** `#EFE8DD` (Limestone), `#B8775A` (Clay), `#5F6B4E` (Olive), `#1F2326` (Ink), `#B08D57` (Brass), plus standard `#DC2626` Red for critical operational buttons.
+  - **Surfaces & Contrast:** `--bg: #FAF8F4`, `--surface: #EFE8DD`, `--surface-elevated: #FFFFFF`, `--border: #D5CBBD`. Ink (`#1F2326`) used for primary text and navbar (`#EFE8DD` text + `#B08D57` Brass accent).
+  - **KPI Card Fills:** Brass (`#B08D57`), Olive (`#5F6B4E`), Red/Clay (`#DC2626` / `#B8775A`), and Ink (`#1F2326`).
+  - **Critical Actions:** Standard Red (`#DC2626`) for `Reject`, `Archive`, `Remove`, `Deactivate`, `Dismiss`, and `Logout`.
+  - **Status Badges:** `Draft` (`#545B61`/`#FFFFFF`), `Submitted` (`#7D5E29`/`#F4EBDA`), `Approved` (`#3F4932`/`#E3E9DC`), `Rejected` (`#DC2626`/`#FEE2E2`), `Ordered` (`#EFE8DD`/`#1F2326`), `Received` (`#FAF8F4`/`#5F6B4E`), `Overdue` (`#FFFFFF`/`#DC2626`).
 
 ## 2. Typography & Spacing Consistency (Root `rem` Scaling)
 - **Single Root Font-Size Rule:** Set `html { font-size: 16px; }` in one CSS rule; define **all** CSS and MUI `theme.typography` sizes strictly in `rem` so changing that single field scales the entire document uniformly.

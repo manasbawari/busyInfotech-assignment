@@ -31,6 +31,6 @@ below, not necessarily the last one; add a **Later reversed:** line to whichever
 
 ## Decision 5
 
-- **Chose:**
-- **Rejected:**
-- **Why:**
+- **Chose:** Material UI (`@mui/material`) + Flaticon (`@flaticon/flaticon-uicons`) + segregated `components/{common,requester,approver}/` architecture with root `rem` scaling.
+- **Rejected:** Unstyled raw CSS-only components or mixing requester/approver action logic inside monolithic pages.
+- **Why:** Delivers responsive dialogs/drawers/cards quickly for mobile approvals (Stretch #8), enforces uniform typography via one `html` root `font-size`, and cleanly separates role-specific UI controls.

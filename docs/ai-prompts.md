@@ -323,3 +323,10 @@ Split the `Owner` column in both `exportOpenCommitmentsCsv` and `exportOpenCommi
 
 ### What you got
 Softened borders across `muiTheme.js` (outlined buttons, papers, cards, tables), `StatusBadge.jsx`, `Navbar.jsx`, `RequisitionsPage.jsx`, and `ApprovalsQueuePage.jsx` using subtle translucent `rgba(...)` hairline borders.
+
+### Prompt 49
+> thoroughly check the readme requirements of the project and check both logically and by checking the screens on google chrome by running yourself and verify that all the features are built both ui wise and backend logic wise. also check the db schema and check for any discrepencies and issues all according to the current scope of the project.
+> after the thorough check up, list the must have features and stretch ideas that i ave implemented with tag as strongly implemented, partially implemented, barely implemented, not implemented at all
+
+### What you got
+Audited live PostgreSQL schema (all 13 tables, 72 columns, 9 triggers, 20 FKs, 5 `NUMERIC` columns, 16 `CHECK` constraints, 27 indexes) and Vite/API runtime (`/api/health` 200 via `5173`), attempted Chrome inspection via `browser` subagent (blocked on missing `DevToolsActivePort` remote debugging), documented schema/code discrepancies, and rated all 10 must-have goals and 9 stretch ideas.

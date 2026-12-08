@@ -311,3 +311,9 @@ Set `interval={0}` across all 3 `<XAxis>` components (and angled `-15°` ticks w
 
 ### What you got
 Replaced the explicit role chip and name text on `Navbar.jsx` with a clickable User Profile avatar/icon that opens a Profile popover displaying name, email, role, approval limit (for approvers), member-since date, and Sign Out; updated `frontend/ui.md`.
+
+### Prompt 47
+> when i download csv, the owner tab shows Sam Requester break it into role and name
+
+### What you got
+Split the `Owner` column in both `exportOpenCommitmentsCsv` and `exportOpenCommitmentsXlsx` (`backend/src/services/requisition.js`) into `Owner Name` (`u.name`) and `Owner Role` (`u.role`), and updated `docs/postman-guide.md`.

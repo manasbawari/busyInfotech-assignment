@@ -668,6 +668,7 @@ async function getExportRows(query = {}) {
        r.id, r.title, r.vendor_name, r.status, r.total_amount, r.needed_by_date,
        d.name AS department_name,
        u.name AS owner_name,
+       u.role AS owner_role,
        COALESCE(SUM(rl.ordered_qty - rl.received_qty), 0)::INT AS remaining_qty,
        COALESCE(SUM((rl.ordered_qty - rl.received_qty) * rl.unit_price), 0)::NUMERIC(14, 2) AS remaining_commitment,
        (${OVERDUE_SQL}) AS is_overdue
@@ -676,7 +677,7 @@ async function getExportRows(query = {}) {
      JOIN users u ON u.id = r.owner_id
      LEFT JOIN requisition_lines rl ON rl.requisition_id = r.id
      ${whereClause}
-     GROUP BY r.id, d.name, u.name
+     GROUP BY r.id, d.name, u.name, u.role
      ORDER BY ${sortCol} ${sortOrder}, r.created_at DESC`,
     params
   );
@@ -692,7 +693,8 @@ export async function exportOpenCommitmentsCsv(query = {}) {
     'Title',
     'Vendor',
     'Department',
-    'Owner',
+    'Owner Name',
+    'Owner Role',
     'Status',
     'Overdue',
     'Remaining Qty',
@@ -707,6 +709,7 @@ export async function exportOpenCommitmentsCsv(query = {}) {
     r.vendor_name,
     r.department_name,
     r.owner_name,
+    r.owner_role,
     r.status,
     r.is_overdue ? 'Yes' : 'No',
     r.remaining_qty,
@@ -732,7 +735,8 @@ export async function exportOpenCommitmentsXlsx(query = {}) {
     { header: 'Title', key: 'title', minWidth: 24 },
     { header: 'Vendor', key: 'vendor_name', minWidth: 22 },
     { header: 'Department', key: 'department_name', minWidth: 18 },
-    { header: 'Owner', key: 'owner_name', minWidth: 18 },
+    { header: 'Owner Name', key: 'owner_name', minWidth: 18 },
+    { header: 'Owner Role', key: 'owner_role', minWidth: 14 },
     { header: 'Status', key: 'status', minWidth: 12 },
     { header: 'Overdue', key: 'overdue', minWidth: 11 },
     { header: 'Remaining Qty', key: 'remaining_qty', minWidth: 15 },
@@ -759,6 +763,7 @@ export async function exportOpenCommitmentsXlsx(query = {}) {
       vendor_name: r.vendor_name,
       department_name: r.department_name,
       owner_name: r.owner_name,
+      owner_role: r.owner_role,
       status: r.status,
       overdue: r.is_overdue ? 'Yes' : 'No',
       remaining_qty: r.remaining_qty,

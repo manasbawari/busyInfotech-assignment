@@ -302,8 +302,8 @@
 - **Query (optional):** `?scope=filtered&q=&status=&departmentId=&ownerId=&overdue=&archived=&sortBy=&sortOrder=&format=xlsx` (defaults to `Ordered` open commitments if no filters passed; `?format=xlsx` returns `.xlsx`, default returns UTF-8 BOM `.csv`)
 - **Returns (`200` `text/csv` attachment `requisitions-export.csv`):**
 ```csv
-ID,Title,Vendor,Department,Owner,Status,Overdue,Remaining Qty,Total,Remaining Commitment,Currency,Needed By Date
-<uuid>,Q4 Tooling,Acme Industrial,Engineering,Alex,Ordered,No,6,245.00,147.00,INR,2026-12-20
+ID,Title,Vendor,Department,Owner Name,Owner Role,Status,Overdue,Remaining Qty,Total,Remaining Commitment,Currency,Needed By Date
+<uuid>,Q4 Tooling,Acme Industrial,Engineering,Alex,requester,Ordered,No,6,245.00,147.00,INR,2026-12-20
 ```
 
 ---

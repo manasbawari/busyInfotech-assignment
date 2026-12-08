@@ -4,6 +4,7 @@ import {
   Alert,
   Box,
   Button,
+  CircularProgress,
   MenuItem,
   Paper,
   Stack,
@@ -81,7 +82,7 @@ export default function LoginPage() {
         backgroundColor: '#FAF8F4',
       }}
     >
-      <Paper sx={{ width: '100%', maxWidth: '26.25rem', overflow: 'hidden', backgroundColor: '#EFE8DD' }}>
+      <Paper sx={{ width: '100%', maxWidth: '26.25rem', overflow: 'hidden', backgroundColor: '#EFE8DD', borderRadius: '1rem' }}>
         <Box sx={{ p: '1.25rem 1.5rem', backgroundColor: '#1F2326', color: '#EFE8DD', borderBottom: '2px solid #B08D57' }}>
           <Box sx={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
             <Icon name="fi-rr-shopping-bag" size="1.25rem" sx={{ color: '#B08D57' }} />
@@ -114,6 +115,27 @@ export default function LoginPage() {
             </Alert>
           )}
 
+          {busy && (
+            <Box
+              sx={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '0.75rem',
+                p: '0.75rem 0.875rem',
+                mb: '1rem',
+                backgroundColor: '#FAF8F4',
+                border: '1px solid rgba(176, 141, 87, 0.45)',
+                borderRadius: '0.375rem',
+              }}
+            >
+              <CircularProgress size={20} sx={{ flexShrink: 0, color: '#1F2326' }} />
+              <Typography variant="caption" sx={{ color: '#1F2326', fontWeight: 500, lineHeight: 1.4 }}>
+                The server may be on sleep due to inactivity on the free tier. Please wait or try
+                again in 5 minutes.
+              </Typography>
+            </Box>
+          )}
+
           {tab === 'login' ? (
             <form onSubmit={handleLogin}>
               <Stack spacing="0.875rem">
@@ -140,7 +162,13 @@ export default function LoginPage() {
                   variant="contained"
                   fullWidth
                   disabled={busy}
-                  startIcon={<Icon name="fi-rr-sign-in-alt" size="0.95rem" />}
+                  startIcon={
+                    busy ? (
+                      <CircularProgress size={16} color="inherit" />
+                    ) : (
+                      <Icon name="fi-rr-sign-in-alt" size="0.95rem" />
+                    )
+                  }
                 >
                   {busy ? 'Signing in...' : 'Sign In'}
                 </Button>
@@ -199,7 +227,14 @@ export default function LoginPage() {
                     onChange={(e) => setRegForm({ ...regForm, approval_limit: e.target.value })}
                   />
                 )}
-                <Button type="submit" variant="contained" color="secondary" fullWidth disabled={busy}>
+                <Button
+                  type="submit"
+                  variant="contained"
+                  color="secondary"
+                  fullWidth
+                  disabled={busy}
+                  startIcon={busy ? <CircularProgress size={16} color="inherit" /> : null}
+                >
                   {busy ? 'Creating Account...' : 'Register & Sign In'}
                 </Button>
               </Stack>

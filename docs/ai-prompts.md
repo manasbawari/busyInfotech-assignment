@@ -330,3 +330,33 @@ Softened borders across `muiTheme.js` (outlined buttons, papers, cards, tables),
 
 ### What you got
 Audited live PostgreSQL schema (all 13 tables, 72 columns, 9 triggers, 20 FKs, 5 `NUMERIC` columns, 16 `CHECK` constraints, 27 indexes) and Vite/API runtime (`/api/health` 200 via `5173`), attempted Chrome inspection via `browser` subagent (blocked on missing `DevToolsActivePort` remote debugging), documented schema/code discrepancies, and rated all 10 must-have goals and 9 stretch ideas.
+
+### Prompt 50
+> add a spinner in the login page and write a imformart text saying that the server may be on sleep due to inactivity in the free tier, please wait or try again in 5 muintes, show this when the spinner icon is being shown
+
+### What you got
+Added `<CircularProgress>` spinner inside `LoginPage.jsx` submit buttons and an informative loading banner displaying the free-tier sleep message whenever `busy` is true during sign-in or account creation.
+
+### Prompt 51
+> add this spinner in the register page and write a dummy delay of 10 sec for simulation
+
+### What you got
+Added a 10-second `setTimeout` simulation delay inside `handleRegister` in `LoginPage.jsx` so the spinner and free-tier sleep notice can be previewed on the Create Account tab.
+
+### Prompt 52
+> add the delay in login page aswell
+
+### What you got
+Added the 10-second `setTimeout` simulation delay inside `handleLogin` in `LoginPage.jsx` as well.
+
+### Prompt 53
+> increase the border radius of the login register card so it looks little rounded
+
+### What you got
+Increased `borderRadius` to `1rem` on the `Paper` card in `LoginPage.jsx`.
+
+### Prompt 54
+> nice, remove the explicit time delay ive done the testing
+
+### What you got
+Removed both 10-second simulation `setTimeout` delays from `handleLogin` and `handleRegister` in `LoginPage.jsx`, keeping the spinner and free-tier sleep message active for real network latency.

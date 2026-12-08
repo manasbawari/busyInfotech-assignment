@@ -368,3 +368,11 @@ Removed both 10-second simulation `setTimeout` delays from `handleLogin` and `ha
 
 ### What you got
 Generated an idempotent PostgreSQL seed SQL script for the Supabase SQL Editor with exactly 2 requesters and 2 approvers (`Password123!`), 4 departments, quarterly budgets, 4 vendors, 10 catalog items, and 14 varied requisitions spanning all 6 statuses, partial/overdue/dismissed/archived cases, receipts, comments, and multi-week received history.
+
+### Prompt 57
+> verify that my code is using db url from env only and not using something hardcoded unless it is not defined in env
+- Verified `backend/src/db/pool.js` uses `process.env.DATABASE_URL` with no hardcoded fallback; noted that `@` in the password must be URL-encoded as `%40`.
+
+### Prompt 58
+> create an env file for the frontend and all the routes must be imported from the env so that when i change the env url, everything changes together
+- Created `frontend/.env` and `frontend/.env.example` with `VITE_API_URL`, centralized all backend endpoints in `frontend/src/api/routes.js` (`API_BASE_URL` and `API_ROUTES`), updated `frontend/src/api/client.js`, `frontend/vite.config.js`, `AuthContext.jsx`, and all pages to consume routes exclusively from `API_ROUTES`, and verified with `vite build`.

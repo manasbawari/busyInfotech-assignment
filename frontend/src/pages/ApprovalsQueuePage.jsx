@@ -24,6 +24,7 @@ import {
   useTheme,
 } from '@mui/material';
 import { apiRequest } from '../api/client.js';
+import { API_ROUTES } from '../api/routes.js';
 import { useAuth } from '../context/AuthContext.jsx';
 import { formatCurrency, toCents } from '../utils/format.js';
 import Icon from '../components/common/Icon.jsx';
@@ -56,10 +57,11 @@ export default function ApprovalsQueuePage() {
     setError('');
     try {
       const [allRes, assignedRes] = await Promise.all([
-        apiRequest('/requisitions?status=Submitted&limit=100&sortBy=needed_by_date&sortOrder=asc', {
-          signal: controller.signal,
-        }),
-        apiRequest('/requisitions?status=Submitted&assignedToMe=true&limit=100', {
+        apiRequest(
+          API_ROUTES.requisitions.list('status=Submitted&limit=100&sortBy=needed_by_date&sortOrder=asc'),
+          { signal: controller.signal }
+        ),
+        apiRequest(API_ROUTES.requisitions.list('status=Submitted&assignedToMe=true&limit=100'), {
           signal: controller.signal,
         }),
       ]);
@@ -95,7 +97,7 @@ export default function ApprovalsQueuePage() {
     setBusy(true);
     setError('');
     try {
-      await apiRequest(`/workflow/${reqId}/approvers`, {
+      await apiRequest(API_ROUTES.workflow.reqApprovers(reqId), {
         method: 'POST',
         body: { approver_id: user.id },
       });
@@ -111,7 +113,7 @@ export default function ApprovalsQueuePage() {
     setBusy(true);
     setError('');
     try {
-      await apiRequest(`/workflow/${item.id}/approve`, {
+      await apiRequest(API_ROUTES.workflow.approve(item.id), {
         method: 'POST',
         body: { version: item.version },
       });
@@ -128,7 +130,7 @@ export default function ApprovalsQueuePage() {
     setBusy(true);
     setError('');
     try {
-      const report = await apiRequest('/workflow/bulk-approve', {
+      const report = await apiRequest(API_ROUTES.workflow.bulkApprove, {
         method: 'POST',
         body: { requisition_ids: selectedIds },
       });
@@ -147,7 +149,7 @@ export default function ApprovalsQueuePage() {
     setBusy(true);
     setError('');
     try {
-      await apiRequest(`/workflow/${rejectTarget.id}/reject`, {
+      await apiRequest(API_ROUTES.workflow.reject(rejectTarget.id), {
         method: 'POST',
         body: { reason, version: rejectTarget.version },
       });

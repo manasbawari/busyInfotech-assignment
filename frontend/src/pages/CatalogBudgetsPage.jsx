@@ -25,6 +25,7 @@ import {
   useTheme,
 } from '@mui/material';
 import { apiRequest } from '../api/client.js';
+import { API_ROUTES } from '../api/routes.js';
 import { useAuth } from '../context/AuthContext.jsx';
 import { formatCurrency, getCurrentQuarter, getQuarterOptions } from '../utils/format.js';
 import Icon from '../components/common/Icon.jsx';
@@ -58,8 +59,8 @@ export default function CatalogBudgetsPage() {
 
   const loadLookups = useCallback(async (signal) => {
     const [vRes, dRes] = await Promise.all([
-      apiRequest('/catalog/vendors', { signal }),
-      apiRequest('/catalog/departments', { signal }),
+      apiRequest(API_ROUTES.catalog.vendors(), { signal }),
+      apiRequest(API_ROUTES.catalog.departments, { signal }),
     ]);
     setVendors(vRes.vendors || []);
     setDepartments(dRes.departments || []);
@@ -67,14 +68,14 @@ export default function CatalogBudgetsPage() {
 
   const loadItems = useCallback(async (vendorId, signal) => {
     const res = await apiRequest(
-      `/catalog/items${vendorId ? `?vendorId=${vendorId}` : ''}`,
+      API_ROUTES.catalog.items({ vendorId }),
       { signal }
     );
     setItems(res.items || []);
   }, []);
 
   const loadBudgets = useCallback(async (q, signal) => {
-    const res = await apiRequest(`/catalog/budgets?quarter=${encodeURIComponent(q)}`, { signal });
+    const res = await apiRequest(API_ROUTES.catalog.budgets(q), { signal });
     budgetCacheRef.current.set(q, res.budgets || []);
     setBudgets(res.budgets || []);
   }, []);
@@ -117,7 +118,7 @@ export default function CatalogBudgetsPage() {
     e.preventDefault();
     setError('');
     try {
-      await apiRequest('/catalog/vendors', { method: 'POST', body: { name: newVendorName } });
+      await apiRequest(API_ROUTES.catalog.vendors(), { method: 'POST', body: { name: newVendorName } });
       setNewVendorName('');
       await loadLookups();
     } catch (err) {
@@ -129,7 +130,7 @@ export default function CatalogBudgetsPage() {
     e.preventDefault();
     setError('');
     try {
-      await apiRequest('/catalog/items', { method: 'POST', body: newItem });
+      await apiRequest(API_ROUTES.catalog.items(), { method: 'POST', body: newItem });
       setNewItem({ vendor_id: '', item_description: '', negotiated_unit_price: '' });
       await loadItems(selectedVendorId);
     } catch (err) {
@@ -140,7 +141,7 @@ export default function CatalogBudgetsPage() {
   const handleToggleItem = async (item) => {
     setError('');
     try {
-      await apiRequest(`/catalog/items/${item.id}/active`, {
+      await apiRequest(API_ROUTES.catalog.itemActive(item.id), {
         method: 'PATCH',
         body: { is_active: !item.is_active },
       });
@@ -154,7 +155,7 @@ export default function CatalogBudgetsPage() {
     e.preventDefault();
     setError('');
     try {
-      await apiRequest('/catalog/departments', { method: 'POST', body: { name: newDeptName } });
+      await apiRequest(API_ROUTES.catalog.departments, { method: 'POST', body: { name: newDeptName } });
       setNewDeptName('');
       await Promise.all([loadLookups(), loadBudgets(quarter)]);
     } catch (err) {
@@ -166,7 +167,7 @@ export default function CatalogBudgetsPage() {
     e.preventDefault();
     setError('');
     try {
-      await apiRequest('/catalog/budgets', {
+      await apiRequest(API_ROUTES.catalog.budgets(), {
         method: 'PUT',
         body: { ...budgetForm, fiscal_quarter: quarter },
       });

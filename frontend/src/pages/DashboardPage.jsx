@@ -26,6 +26,7 @@ import {
   YAxis,
 } from 'recharts';
 import { apiRequest } from '../api/client.js';
+import { API_ROUTES } from '../api/routes.js';
 import { useAuth } from '../context/AuthContext.jsx';
 import { formatCurrency, getCurrentQuarter, getQuarterOptions } from '../utils/format.js';
 import Icon from '../components/common/Icon.jsx';
@@ -62,7 +63,7 @@ export default function DashboardPage() {
 
     async function fetchDashboard() {
       try {
-        const res = await apiRequest(`/dashboard?quarter=${encodeURIComponent(quarter)}`, {
+        const res = await apiRequest(API_ROUTES.dashboard.summary(quarter), {
           signal: controller.signal,
         });
         quarterCacheRef.current.set(quarter, res);

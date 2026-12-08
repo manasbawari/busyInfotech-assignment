@@ -27,6 +27,7 @@ import {
   useTheme,
 } from '@mui/material';
 import { apiRequest } from '../api/client.js';
+import { API_ROUTES } from '../api/routes.js';
 import { useAuth } from '../context/AuthContext.jsx';
 import { formatCurrency } from '../utils/format.js';
 import Icon from '../components/common/Icon.jsx';
@@ -75,11 +76,11 @@ export default function RequisitionsPage() {
   // Mount-only lookup fetches with AbortController
   useEffect(() => {
     const controller = new AbortController();
-    apiRequest('/catalog/departments', { signal: controller.signal })
+    apiRequest(API_ROUTES.catalog.departments, { signal: controller.signal })
       .then((res) => setDepartments(res.departments || []))
       .catch(() => {});
     if (isApprover) {
-      apiRequest('/auth/owners', { signal: controller.signal })
+      apiRequest(API_ROUTES.auth.owners, { signal: controller.signal })
         .then((res) => setOwners(res.owners || []))
         .catch(() => {});
     }
@@ -106,7 +107,7 @@ export default function RequisitionsPage() {
       params.set('page', String(page));
       params.set('limit', '15');
 
-      const res = await apiRequest(`/requisitions?${params.toString()}`, {
+      const res = await apiRequest(API_ROUTES.requisitions.list(params), {
         signal: controller.signal,
       });
       setData(res);
@@ -125,7 +126,7 @@ export default function RequisitionsPage() {
   const handleToggleArchive = async (item) => {
     setError('');
     try {
-      await apiRequest(`/requisitions/${item.id}/${item.is_archived ? 'restore' : 'archive'}`, {
+      await apiRequest(API_ROUTES.requisitions.toggleArchive(item.id, item.is_archived), {
         method: 'POST',
       });
       fetchList();
@@ -150,8 +151,7 @@ export default function RequisitionsPage() {
     params.set('sortBy', sortBy);
     params.set('sortOrder', sortOrder);
     if (format === 'xlsx') params.set('format', 'xlsx');
-    const apiBase = import.meta.env.VITE_API_URL || '/api';
-    return `${apiBase}/requisitions/export/open-commitments?${params.toString()}`;
+    return API_ROUTES.requisitions.exportOpenCommitments(params);
   };
 
   const handleReset = () => {

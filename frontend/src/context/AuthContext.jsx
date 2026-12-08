@@ -1,5 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
 import { apiRequest } from '../api/client.js';
+import { API_ROUTES } from '../api/routes.js';
 
 const AuthContext = createContext(null);
 
@@ -37,7 +38,7 @@ export function AuthProvider({ children }) {
     if (!activeToken || alertsInFlightRef.current) return;
     alertsInFlightRef.current = true;
     try {
-      const res = await apiRequest('/dashboard/alerts');
+      const res = await apiRequest(API_ROUTES.dashboard.alerts);
       setAlertCount(res.count || 0);
     } catch {
       // Ignore transient alert fetch errors
@@ -55,8 +56,8 @@ export function AuthProvider({ children }) {
     async function hydrate() {
       try {
         const [{ user: freshUser }, alertsRes] = await Promise.all([
-          apiRequest('/auth/me', { token, signal: controller.signal }),
-          apiRequest('/dashboard/alerts', { token, signal: controller.signal }),
+          apiRequest(API_ROUTES.auth.me, { token, signal: controller.signal }),
+          apiRequest(API_ROUTES.dashboard.alerts, { token, signal: controller.signal }),
         ]);
         localStorage.setItem('pf_user', JSON.stringify(freshUser));
         setUser(freshUser);
@@ -72,13 +73,13 @@ export function AuthProvider({ children }) {
   }, [token, logout]);
 
   const login = useCallback(async (credentials) => {
-    const data = await apiRequest('/auth/login', { method: 'POST', body: credentials });
+    const data = await apiRequest(API_ROUTES.auth.login, { method: 'POST', body: credentials });
     persistSession(data.token, data.user);
     return data.user;
   }, [persistSession]);
 
   const register = useCallback(async (payload) => {
-    const data = await apiRequest('/auth/register', { method: 'POST', body: payload });
+    const data = await apiRequest(API_ROUTES.auth.register, { method: 'POST', body: payload });
     persistSession(data.token, data.user);
     return data.user;
   }, [persistSession]);

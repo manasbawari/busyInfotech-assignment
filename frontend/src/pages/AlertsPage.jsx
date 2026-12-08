@@ -12,6 +12,7 @@ import {
   Typography,
 } from '@mui/material';
 import { apiRequest } from '../api/client.js';
+import { API_ROUTES } from '../api/routes.js';
 import { useAuth } from '../context/AuthContext.jsx';
 import { formatCurrency } from '../utils/format.js';
 import Icon from '../components/common/Icon.jsx';
@@ -34,7 +35,7 @@ export default function AlertsPage() {
     setLoading(true);
     setError('');
     try {
-      const res = await apiRequest('/dashboard/alerts', { signal: controller.signal });
+      const res = await apiRequest(API_ROUTES.dashboard.alerts, { signal: controller.signal });
       setAlerts(res.alerts || []);
     } catch (err) {
       if (err.name !== 'AbortError') setError(err.message);
@@ -52,7 +53,7 @@ export default function AlertsPage() {
     setBusyId(id);
     setError('');
     try {
-      await apiRequest(`/dashboard/alerts/${id}/dismiss`, { method: 'POST' });
+      await apiRequest(API_ROUTES.dashboard.dismissAlert(id), { method: 'POST' });
       await Promise.all([loadAlerts(), refreshAlerts()]);
     } catch (err) {
       setError(err.message);

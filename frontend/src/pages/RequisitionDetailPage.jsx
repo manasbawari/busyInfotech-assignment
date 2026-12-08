@@ -14,6 +14,7 @@ import {
   Typography,
 } from '@mui/material';
 import { apiRequest } from '../api/client.js';
+import { API_ROUTES } from '../api/routes.js';
 import { useAuth } from '../context/AuthContext.jsx';
 import { formatCurrency, multiplyLineCents, toCents } from '../utils/format.js';
 import Icon from '../components/common/Icon.jsx';
@@ -69,11 +70,11 @@ export default function RequisitionDetailPage() {
     async function loadLookups() {
       try {
         const reqs = [
-          apiRequest('/catalog/departments', { signal: controller.signal }),
-          apiRequest('/catalog/vendors?activeOnly=true', { signal: controller.signal }),
-          apiRequest('/catalog/items?activeOnly=true', { signal: controller.signal }),
+          apiRequest(API_ROUTES.catalog.departments, { signal: controller.signal }),
+          apiRequest(API_ROUTES.catalog.vendors({ activeOnly: true }), { signal: controller.signal }),
+          apiRequest(API_ROUTES.catalog.items({ activeOnly: true }), { signal: controller.signal }),
         ];
-        if (isApprover) reqs.push(apiRequest('/workflow/approvers', { signal: controller.signal }));
+        if (isApprover) reqs.push(apiRequest(API_ROUTES.workflow.approvers, { signal: controller.signal }));
         const results = await Promise.all(reqs);
         setDepartments(results[0].departments || []);
         setVendors(results[1].vendors || []);
@@ -103,7 +104,7 @@ export default function RequisitionDetailPage() {
     setError('');
     setConflict(false);
     try {
-      const res = await apiRequest(`/requisitions/${id}`, { signal: controller.signal });
+      const res = await apiRequest(API_ROUTES.requisitions.byId(id), { signal: controller.signal });
       const loaded = res.requisition;
       setReqData(loaded);
       setForm({
@@ -156,7 +157,7 @@ export default function RequisitionDetailPage() {
         : { vendor_id: form.vendor_id };
 
       if (isNew) {
-        const res = await apiRequest('/requisitions', {
+        const res = await apiRequest(API_ROUTES.requisitions.create, {
           method: 'POST',
           body: {
             title: form.title,
@@ -173,7 +174,7 @@ export default function RequisitionDetailPage() {
         });
         navigate(`/requisitions/${res.requisition.id}`, { replace: true });
       } else {
-        await apiRequest(`/requisitions/${id}`, {
+        await apiRequest(API_ROUTES.requisitions.byId(id), {
           method: 'PATCH',
           body: {
             title: form.title,
@@ -203,7 +204,7 @@ export default function RequisitionDetailPage() {
     }
     setBusy(true);
     try {
-      await apiRequest(`/requisitions/${id}/lines`, { method: 'POST', body: payload });
+      await apiRequest(API_ROUTES.requisitions.lines(id), { method: 'POST', body: payload });
       await loadRequisition();
       return true;
     } catch (err) {
@@ -222,7 +223,7 @@ export default function RequisitionDetailPage() {
     }
     setBusy(true);
     try {
-      await apiRequest(`/requisitions/${id}/lines/${lineId}`, { method: 'PATCH', body: payload });
+      await apiRequest(API_ROUTES.requisitions.lineById(id, lineId), { method: 'PATCH', body: payload });
       await loadRequisition();
       return true;
     } catch (err) {
@@ -241,7 +242,7 @@ export default function RequisitionDetailPage() {
     }
     setBusy(true);
     try {
-      await apiRequest(`/requisitions/${id}/lines/${lineId}`, { method: 'DELETE' });
+      await apiRequest(API_ROUTES.requisitions.lineById(id, lineId), { method: 'DELETE' });
       await loadRequisition();
     } catch (err) {
       handleApiError(err);
@@ -273,7 +274,7 @@ export default function RequisitionDetailPage() {
     setError('');
     try {
       await apiRequest(
-        `/requisitions/${id}/${reqData.is_archived ? 'restore' : 'archive'}`,
+        API_ROUTES.requisitions.toggleArchive(id, reqData.is_archived),
         { method: 'POST' }
       );
       await loadRequisition();
@@ -288,7 +289,7 @@ export default function RequisitionDetailPage() {
     setBusy(true);
     setError('');
     try {
-      await apiRequest(`/workflow/${id}/approvers`, {
+      await apiRequest(API_ROUTES.workflow.reqApprovers(id), {
         method: 'POST',
         body: { approver_id: approverId },
       });
@@ -304,7 +305,7 @@ export default function RequisitionDetailPage() {
     setBusy(true);
     setError('');
     try {
-      await apiRequest(`/workflow/${id}/approvers/${approverId}`, { method: 'DELETE' });
+      await apiRequest(API_ROUTES.workflow.reqApproverById(id, approverId), { method: 'DELETE' });
       await loadRequisition();
     } catch (err) {
       handleApiError(err);
@@ -317,7 +318,7 @@ export default function RequisitionDetailPage() {
     setBusy(true);
     setError('');
     try {
-      await apiRequest(`/requisitions/${id}/comments`, { method: 'POST', body: { body } });
+      await apiRequest(API_ROUTES.requisitions.comments(id), { method: 'POST', body: { body } });
       await loadRequisition();
       return true;
     } catch (err) {
@@ -426,7 +427,7 @@ export default function RequisitionDetailPage() {
               canSubmit={(reqData?.lines?.length || 0) > 0}
               busy={busy}
               onSave={handleSave}
-              onSubmit={() => runWorkflowAction(`/workflow/${id}/submit`)}
+              onSubmit={() => runWorkflowAction(API_ROUTES.workflow.submit(id))}
               onToggleArchive={handleToggleArchive}
             />
           )}
@@ -437,9 +438,9 @@ export default function RequisitionDetailPage() {
               isAssigned={isAssignedToMe}
               withinLimit={withinMyLimit}
               busy={busy}
-              onApprove={() => runWorkflowAction(`/workflow/${id}/approve`)}
+              onApprove={() => runWorkflowAction(API_ROUTES.workflow.approve(id))}
               onOpenReject={() => setRejectOpen(true)}
-              onMarkOrdered={() => runWorkflowAction(`/workflow/${id}/order`)}
+              onMarkOrdered={() => runWorkflowAction(API_ROUTES.workflow.order(id))}
               onOpenExtendDate={() => setExtendOpen(true)}
               onOpenReceipt={() => setReceiptOpen(true)}
             />
@@ -592,7 +593,7 @@ export default function RequisitionDetailPage() {
         busy={busy}
         onClose={() => setRejectOpen(false)}
         onConfirm={async (reason) => {
-          const ok = await runWorkflowAction(`/workflow/${id}/reject`, 'POST', { reason });
+          const ok = await runWorkflowAction(API_ROUTES.workflow.reject(id), 'POST', { reason });
           if (ok) setRejectOpen(false);
           return ok;
         }}
@@ -603,7 +604,7 @@ export default function RequisitionDetailPage() {
         busy={busy}
         onClose={() => setExtendOpen(false)}
         onConfirm={async (needed_by_date) => {
-          const ok = await runWorkflowAction(`/workflow/${id}/needed-by-date`, 'PATCH', {
+          const ok = await runWorkflowAction(API_ROUTES.workflow.neededByDate(id), 'PATCH', {
             needed_by_date,
           });
           if (ok) setExtendOpen(false);
@@ -615,7 +616,7 @@ export default function RequisitionDetailPage() {
         busy={busy}
         onClose={() => setReceiptOpen(false)}
         onSubmit={async (payload) => {
-          const ok = await runWorkflowAction(`/workflow/${id}/receipts`, 'POST', payload);
+          const ok = await runWorkflowAction(API_ROUTES.workflow.receipts(id), 'POST', payload);
           if (ok) setReceiptOpen(false);
         }}
       />

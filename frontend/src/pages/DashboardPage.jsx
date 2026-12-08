@@ -19,6 +19,7 @@ import {
   BarChart,
   CartesianGrid,
   Cell,
+  LabelList,
   ResponsiveContainer,
   Tooltip,
   XAxis,
@@ -255,12 +256,21 @@ export default function DashboardPage() {
                   No active requisitions yet.
                 </Typography>
               ) : (
-                <Box sx={{ width: '100%', height: 220 }}>
+                <Box sx={{ width: '100%', height: 250 }}>
                   <ResponsiveContainer width="100%" height="100%">
-                    <BarChart data={statusChartData} margin={{ top: 8, right: 8, left: -16, bottom: 0 }}>
+                    <BarChart data={statusChartData} margin={{ top: 24, right: 12, left: 4, bottom: 20 }}>
                       <CartesianGrid strokeDasharray="3 3" stroke="#D5CBBD" />
-                      <XAxis dataKey="status" tick={{ fontSize: 11, fill: '#1F2326' }} />
-                      <YAxis allowDecimals={false} tick={{ fontSize: 11, fill: '#1F2326' }} />
+                      <XAxis
+                        dataKey="status"
+                        interval={0}
+                        tick={{ fontSize: 11, fill: '#1F2326' }}
+                        label={{ value: 'Status', position: 'insideBottom', offset: -12, fontSize: 11, fill: '#545B61' }}
+                      />
+                      <YAxis
+                        allowDecimals={false}
+                        tick={{ fontSize: 11, fill: '#1F2326' }}
+                        label={{ value: 'Requisitions', angle: -90, position: 'insideLeft', style: { textAnchor: 'middle', fontSize: 11, fill: '#545B61' } }}
+                      />
                       <Tooltip
                         formatter={(val, name) =>
                           name === 'total' ? formatCurrency(val) : [`${val} reqs`, 'Count']
@@ -273,6 +283,7 @@ export default function DashboardPage() {
                             fill={STATUS_BAR_COLORS[entry.status] || '#5F6B4E'}
                           />
                         ))}
+                        <LabelList dataKey="count" position="top" style={{ fontSize: 11, fontWeight: 700, fill: '#1F2326' }} />
                       </Bar>
                     </BarChart>
                   </ResponsiveContainer>
@@ -289,14 +300,32 @@ export default function DashboardPage() {
                   No departments configured.
                 </Typography>
               ) : (
-                <Box sx={{ width: '100%', height: 220 }}>
+                <Box sx={{ width: '100%', height: 265 }}>
                   <ResponsiveContainer width="100%" height="100%">
-                    <BarChart data={deptChartData} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
+                    <BarChart data={deptChartData} margin={{ top: 24, right: 12, left: 10, bottom: 24 }}>
                       <CartesianGrid strokeDasharray="3 3" stroke="#D5CBBD" />
-                      <XAxis dataKey="name" tick={{ fontSize: 11, fill: '#1F2326' }} />
-                      <YAxis tick={{ fontSize: 11, fill: '#1F2326' }} />
+                      <XAxis
+                        dataKey="name"
+                        interval={0}
+                        angle={-15}
+                        textAnchor="end"
+                        height={48}
+                        tick={{ fontSize: 10, fill: '#1F2326' }}
+                        label={{ value: 'Department', position: 'insideBottom', offset: -12, fontSize: 11, fill: '#545B61' }}
+                      />
+                      <YAxis
+                        tick={{ fontSize: 11, fill: '#1F2326' }}
+                        label={{ value: 'Amount (₹)', angle: -90, position: 'insideLeft', style: { textAnchor: 'middle', fontSize: 11, fill: '#545B61' } }}
+                      />
                       <Tooltip formatter={(val) => [formatCurrency(val), 'Total Value']} />
-                      <Bar dataKey="total" fill="#B8775A" radius={[4, 4, 0, 0]} />
+                      <Bar dataKey="total" fill="#B8775A" radius={[4, 4, 0, 0]}>
+                        <LabelList
+                          dataKey="total"
+                          position="top"
+                          formatter={(val) => `₹${Number(val).toLocaleString('en-IN')}`}
+                          style={{ fontSize: 10, fontWeight: 700, fill: '#1F2326' }}
+                        />
+                      </Bar>
                     </BarChart>
                   </ResponsiveContainer>
                 </Box>
@@ -307,14 +336,25 @@ export default function DashboardPage() {
               <Typography variant="h2" sx={{ mb: '0.5rem' }}>
                 Received Per Week (Last 8 Weeks)
               </Typography>
-              <Box sx={{ width: '100%', height: 220 }}>
+              <Box sx={{ width: '100%', height: 250 }}>
                 <ResponsiveContainer width="100%" height="100%">
-                  <BarChart data={weeklyChartData} margin={{ top: 8, right: 8, left: -16, bottom: 0 }}>
+                  <BarChart data={weeklyChartData} margin={{ top: 24, right: 12, left: 4, bottom: 20 }}>
                     <CartesianGrid strokeDasharray="3 3" stroke="#D5CBBD" />
-                    <XAxis dataKey="label" tick={{ fontSize: 11, fill: '#1F2326' }} />
-                    <YAxis allowDecimals={false} tick={{ fontSize: 11, fill: '#1F2326' }} />
+                    <XAxis
+                      dataKey="label"
+                      interval={0}
+                      tick={{ fontSize: 11, fill: '#1F2326' }}
+                      label={{ value: 'Week Starting', position: 'insideBottom', offset: -12, fontSize: 11, fill: '#545B61' }}
+                    />
+                    <YAxis
+                      allowDecimals={false}
+                      tick={{ fontSize: 11, fill: '#1F2326' }}
+                      label={{ value: 'Received', angle: -90, position: 'insideLeft', style: { textAnchor: 'middle', fontSize: 11, fill: '#545B61' } }}
+                    />
                     <Tooltip formatter={(val) => [`${val} received`, 'Count']} />
-                    <Bar dataKey="count" fill="#5F6B4E" radius={[4, 4, 0, 0]} />
+                    <Bar dataKey="count" fill="#5F6B4E" radius={[4, 4, 0, 0]}>
+                      <LabelList dataKey="count" position="top" style={{ fontSize: 11, fontWeight: 700, fill: '#1F2326' }} />
+                    </Bar>
                   </BarChart>
                 </ResponsiveContainer>
               </Box>

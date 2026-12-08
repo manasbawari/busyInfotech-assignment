@@ -293,3 +293,15 @@ Explained industry-standard export architecture (server-side full-dataset genera
 
 ### What you got
 Extracted shared `buildRequisitionFilterClause` so `/api/requisitions/export/open-commitments` exports the exact filtered rows shown on `RequisitionsPage` (while still defaulting to `Ordered` if called with no filters), moved the export route before `requireAuth` for direct `<a href>` downloads without auth, added CSV formula-injection escaping + numeric `Total`/`Currency: INR` in CSV + frozen-header `₹#,##0.00` `.xlsx`, removed dead `blob` code from `client.js`, and added Rule #8 (Dead-Code Cleanup) to `brief.md`.
+
+### Prompt 44
+> add label in the graph x and y axis and individual bar graph value must be written just above the bar
+
+### What you got
+Added X/Y axis labels and `<LabelList position="top">` value labels above every bar across all 3 Recharts `<BarChart>` graphs in `frontend/src/pages/DashboardPage.jsx`.
+
+### Prompt 45
+> the middle bar in by departmament doesnt have an x label like other two have like "operations 43131"
+
+### What you got
+Set `interval={0}` across all 3 `<XAxis>` components (and angled `-15°` ticks with `height={48}` on By Department) in `frontend/src/pages/DashboardPage.jsx` so Recharts never auto-skips middle tick labels.

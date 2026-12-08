@@ -30,7 +30,7 @@
 2. **Workspace Links (Role-Labeled):**
    - **Requester:** `Dashboard` · `My Requisitions` (`/requisitions`) · `Alerts` (`/alerts` + live red badge when `count > 0`) · `Catalog & Budgets` (`/catalog`).
    - **Approver:** `Dashboard` · `Approvals` (`/approvals`) · `All Requisitions` (`/requisitions`) · `Alerts` (`/alerts` + live red badge) · `Catalog & Budgets` (`/catalog`).
-3. **Identity Cluster:** User name, high-contrast **Role Chip** (`Requester` on `#C4D6C1`, or `Approver · Limit $X` on `#B2C8B4`), `Logout` (`fi-rr-sign-out-alt`). Collapses to MUI Drawer `< 768px`.
+3. **Identity Cluster:** User name, high-contrast **Role Chip** (`Requester` on `#C4D6C1`, or `Approver · Limit ₹X` on `#B2C8B4`), `Logout` (`fi-rr-sign-out-alt`). Collapses to MUI Drawer `< 768px`.
 
 ## 5. Role-Segregated Screens & Feature Clumping
 
@@ -39,14 +39,14 @@
 
 ### 5.2 Dashboard (`DashboardPage` — `/dashboard`)
 - Consumes `GET /api/dashboard?quarter=YYYY-Q#`.
-- **Clump 1 — Actionable KPI Strip (4 Cards):** `Awaiting Approval` (links → `/approvals` for Approver, `/requisitions?status=Submitted` for Requester), `Open Commitments $` (links → `/requisitions?status=Ordered`), `Overdue` (links → `/alerts`), `Received This Week` (links → `/requisitions?status=Received`).
+- **Clump 1 — Actionable KPI Strip (4 Cards):** `Awaiting Approval` (links → `/approvals` for Approver, `/requisitions?status=Submitted` for Requester), `Open Commitments ₹` (links → `/requisitions?status=Ordered`), `Overdue` (links → `/alerts`), `Received This Week` (links → `/requisitions?status=Received`).
 - **Clump 2 — Breakdowns & Trend:** `By Status` + `By Department` summary cards paired next to the CSS 8-week `Received / Week` bar chart.
 - **Clump 3 — Department Quarterly Budgets (Stretch #4):** Quarter selector + progress cards (`utilized / allocated`, warning at `>= 85%`, danger `> 100%`).
 - **Role Scope:** **Requester** sees own requisition KPIs/charts + department budget headroom; **Approver** sees company-wide totals.
 
 ### 5.3 Requisitions List (`RequisitionsPage` — `/requisitions`)
 - Consumes `GET /api/requisitions` (100% server-side `q`, `status`, `departmentId`, `ownerId`, `overdue`, `assignedToMe`, `archived`, `sortBy`, `sortOrder`, `page`, `limit`).
-- **Clump 1 — Role Action Header:** **Requester** gets `+ New Requisition` (`fi-rr-plus`); **Approver** gets `Export Open Commitments CSV` (`fi-rr-download`, `GET /api/requisitions/export/open-commitments`).
+- **Clump 1 — Role Action Header:** **Requester** gets `+ New Requisition` (`fi-rr-plus`); **Approver** gets `Export CSV` + `Export Excel (.xlsx)` (`fi-rr-download`, `GET /api/requisitions/export/open-commitments`).
 - **Clump 2 — Search & Status Quick-Filter Strip:** Instant search (`title`/`vendor`) + status filter chips (`All`, `Draft`, `Rejected`, `Submitted`, `Approved`, `Ordered`, `Received`), plus collapsible `More Filters` (`Department`, `Owner` via `GET /api/auth/owners` *[Approver only]*, `Overdue Only`, `Archived`, `Sort By`).
 - **Clump 3 — Results & Pagination:** Rows/mobile cards showing `Title`, `Vendor · Department`, `Needed-By` (highlighted red if `is_overdue`), `Status` pill, `Total`, plus inline `Archive`/`Restore` (Requester only) and server `totalCount` pagination.
 
@@ -58,7 +58,7 @@ Organized into **4 distinct functional zones** (Desktop `8:4` grid; Mobile singl
 - **Zone B — Metadata & Line Items Card (`LineItemsEditor`):** Department (`GET /api/catalog/departments`), Vendor picker (`GET /api/catalog/vendors`) **or** free-text `vendor_name` toggle, and lines table (`Description`, `Ordered Qty`, `Unit Price`, `Received Qty` progress, client row subtotal `ordered_qty × unit_price` in cents; server `total_amount` authoritative).
   - **Requester (`Draft` or `Rejected`):** Full add/edit/delete lines + active catalog item picker (`GET /api/catalog/items?activeOnly=true`, Stretch #2).
   - **Approver / `Submitted+`:** Strictly read-only lines.
-- **Zone C — Governance & Eligible Approvers Card:** `eligibleApprovers` chips + `Limit Fit` indicator for signed-in Approver (`Within your $X limit` vs `Exceeds limit — requires higher approver`). **Approver** can add/remove approvers (`GET /workflow/approvers`, `POST/DELETE /workflow/:id/approvers`); **Requester** sees assigned approvers read-only.
+- **Zone C — Governance & Eligible Approvers Card:** `eligibleApprovers` chips + `Limit Fit` indicator for signed-in Approver (`Within your ₹X limit` vs `Exceeds limit — requires higher approver`). **Approver** can add/remove approvers (`GET /workflow/approvers`, `POST/DELETE /workflow/:id/approvers`); **Requester** sees assigned approvers read-only.
 - **Zone D — Immutable Audit Timeline (`TimelinePanel`):** Read-only chronological feed with filter tabs (`All` | `Status` | `Receipts` | `Comments`), Flaticon event icons, and `POST /api/requisitions/:id/comments` box (Owner & Approvers). Sends `version` on mutations and prompts reload on `409 Conflict`.
 
 ### 5.5 Approvals Queue (`ApprovalsQueuePage` — `/approvals`, Approver Only)

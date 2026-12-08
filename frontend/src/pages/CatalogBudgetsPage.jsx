@@ -292,7 +292,7 @@ export default function CatalogBudgetsPage() {
                   size="small"
                   required
                   type="number"
-                  label="Unit Price ($)"
+                  label="Unit Price (₹)"
                   inputProps={{ min: 0, step: '0.01' }}
                   value={newItem.negotiated_unit_price}
                   onChange={(e) => setNewItem({ ...newItem, negotiated_unit_price: e.target.value })}
@@ -475,7 +475,7 @@ export default function CatalogBudgetsPage() {
                   size="small"
                   required
                   type="number"
-                  label={`Allocation for ${quarter} ($)`}
+                  label={`Allocation for ${quarter} (₹)`}
                   inputProps={{ min: 0, step: '0.01' }}
                   value={budgetForm.allocated_amount}
                   onChange={(e) => setBudgetForm({ ...budgetForm, allocated_amount: e.target.value })}

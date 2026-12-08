@@ -407,7 +407,7 @@ export default function LineItemsEditor({
               onChange={(e) => setNewLine({ ...newLine, ordered_qty: e.target.value })}
             />
             <TextField
-              label="Unit Price ($)"
+              label="Unit Price (₹)"
               type="number"
               size="small"
               required

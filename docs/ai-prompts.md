@@ -260,3 +260,36 @@ Populated the **Demo credentials** table in `SUBMISSION.md` with the 4 demo acco
 
 ### What you got
 Installed `recharts` (`2.13.3`), updated the theme to Limestone (`#EFE8DD`), Clay (`#B8775A`), Olive (`#5F6B4E`), Ink (`#1F2326`), Brass (`#B08D57`) on a `#FAF8F4` light canvas with color-filled cards and `#DC2626` red critical buttons, switched `DashboardPage` charts to Recharts, and optimized query fetching across all pages using `AbortController`, `useRef` caches, 300ms search debouncing, and separated static vs dynamic `useEffect` hooks.
+
+### Prompt 39
+> ID Title Vendor Department Total Needed By Date ...
+> the excel that i download is comming in this format which is wrong and unfilled also change the currency to rupees
+
+### What you got
+Switched currency formatting across frontend (`formatCurrency` `en-IN`/`INR` `₹`, form labels, `ui.md`) and exports to Indian Rupees (`₹`). Fixed CSV export (added UTF-8 BOM, `Owner`, `Status`, `Remaining Qty`, and `₹` Total) and added `?format=xlsx` Excel export via `exceljs` with auto-sized column widths, styled headers, and `₹#,##0.00` number formatting so Excel never clips text or shows `#########`.
+
+### Prompt 40
+> this is the issue, also the csv file is still showing the same, remove the dead code along side if you change the feature
+
+### What you got
+Diagnosed why `.xlsx` failed to open and `.csv` stayed unchanged: the user's running `node server.js` (PID `12936`, started at `11:21 AM`) was serving old code before `exceljs` and the new export endpoints were added, while our live module check confirmed `exportOpenCommitmentsXlsx` emits valid `PK` (`504b0304`, 7071 bytes) `.xlsx` and `exportOpenCommitmentsCsv` emits the updated UTF-8 BOM CSV. Removed dead `raw` option from `frontend/src/api/client.js`.
+
+### Prompt 41
+> check the requirements and data needed in the downloadable excel file according to the project readme.md
+
+### What you got
+Checked Goal #7 and the scenario in `README.md`: added `Remaining Commitment (INR)` (`SUM((ordered_qty - received_qty) * unit_price)` for partial receipts), `Overdue` (`Yes`/`No`), and dynamic column auto-fit in `exportOpenCommitmentsXlsx` alongside `Vendor`, `Total (INR)`, `Needed By Date`, `Department`, `Owner`, `Status`, and `Remaining Qty`; updated `docs/postman-guide.md`.
+
+### Prompt 42
+> recommend me how should i implement this excel/csv download technique and how it is done in established softwrres and firms
+
+### What you got
+Explained industry-standard export architecture (server-side full-dataset generation, CSV vs XLSX separation, UTF-8 BOM + formula-injection safety, typed Excel formatting, streaming vs async job queues for scale, and `fetch` + `Blob` JWT downloads).
+
+### Prompt 43
+> download the data which is shown on the face. currently the excel a dn csv only download the 4 same fields, i want that if the filter is all then all the data is downloaded in csv and if the filter is overdue then only overdue datarows are downloaded from the backend
+> implement the recommended architechture for downloading csv and excel for <10k rows without auth and do not implement 3rd option
+> also write in the rule in brief.md to remove the deadcode after a feature change or removal
+
+### What you got
+Extracted shared `buildRequisitionFilterClause` so `/api/requisitions/export/open-commitments` exports the exact filtered rows shown on `RequisitionsPage` (while still defaulting to `Ordered` if called with no filters), moved the export route before `requireAuth` for direct `<a href>` downloads without auth, added CSV formula-injection escaping + numeric `Total`/`Currency: INR` in CSV + frozen-header `₹#,##0.00` `.xlsx`, removed dead `blob` code from `client.js`, and added Rule #8 (Dead-Code Cleanup) to `brief.md`.

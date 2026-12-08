@@ -7,7 +7,7 @@ export class ApiError extends Error {
   }
 }
 
-export async function apiRequest(path, { method = 'GET', body, token, raw = false, signal } = {}) {
+export async function apiRequest(path, { method = 'GET', body, token, signal } = {}) {
   const headers = {};
   const activeToken = token ?? localStorage.getItem('pf_token');
   if (activeToken) {
@@ -23,20 +23,6 @@ export async function apiRequest(path, { method = 'GET', body, token, raw = fals
     signal,
     body: body !== undefined ? JSON.stringify(body) : undefined,
   });
-
-  if (raw) {
-    if (!res.ok) {
-      const errText = await res.text();
-      let msg = 'Request failed';
-      try {
-        msg = JSON.parse(errText).error || msg;
-      } catch {
-        // fallback
-      }
-      throw new ApiError(msg, res.status);
-    }
-    return res.text();
-  }
 
   const data = await res.json().catch(() => ({}));
   if (!res.ok) {

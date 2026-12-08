@@ -282,7 +282,7 @@ export default function DashboardPage() {
 
             <Paper sx={{ p: '1.15rem' }}>
               <Typography variant="h2" sx={{ mb: '0.5rem' }}>
-                By Department ($)
+                By Department (₹)
               </Typography>
               {deptChartData.length === 0 ? (
                 <Typography variant="body2" color="text.secondary">

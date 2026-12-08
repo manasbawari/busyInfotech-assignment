@@ -69,8 +69,17 @@ export const addComment = asyncHandler(async (req, res) => {
 });
 
 export const exportOpenCommitmentsCsv = asyncHandler(async (req, res) => {
-  const csv = await requisitionService.exportOpenCommitmentsCsv(req.user);
+  if (req.query.format === 'xlsx') {
+    const buffer = await requisitionService.exportOpenCommitmentsXlsx(req.query);
+    res.setHeader(
+      'Content-Type',
+      'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
+    );
+    res.setHeader('Content-Disposition', 'attachment; filename="requisitions-export.xlsx"');
+    return res.status(200).send(Buffer.from(buffer));
+  }
+  const csv = await requisitionService.exportOpenCommitmentsCsv(req.query);
   res.setHeader('Content-Type', 'text/csv; charset=utf-8');
-  res.setHeader('Content-Disposition', 'attachment; filename="open-commitments.csv"');
+  res.setHeader('Content-Disposition', 'attachment; filename="requisitions-export.csv"');
   res.status(200).send(csv);
 });

@@ -189,7 +189,7 @@ export default function LoginPage() {
                 </TextField>
                 {regForm.role === 'approver' && (
                   <TextField
-                    label="Approval Limit ($)"
+                    label="Approval Limit (₹)"
                     type="number"
                     size="small"
                     required

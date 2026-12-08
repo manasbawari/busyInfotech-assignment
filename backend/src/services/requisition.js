@@ -1,3 +1,4 @@
+import ExcelJS from 'exceljs';
 import { pool, withTransaction } from '../db/pool.js';
 import {
   ConflictError,
@@ -278,11 +279,11 @@ export async function setArchiveStatus(user, requisitionId, isArchived) {
   });
 }
 
-export async function listRequisitions(user, query = {}) {
+function buildRequisitionFilterClause(user, query = {}) {
   const params = [];
   const conditions = [];
 
-  if (user.role === 'requester') {
+  if (user?.role === 'requester') {
     params.push(user.id);
     conditions.push(`r.owner_id = $${params.length}`);
   } else if (query.ownerId) {
@@ -322,7 +323,7 @@ export async function listRequisitions(user, query = {}) {
     conditions.push(`NOT (${OVERDUE_SQL})`);
   }
 
-  if (query.assignedToMe === 'true') {
+  if (query.assignedToMe === 'true' && user?.id) {
     params.push(user.id);
     conditions.push(
       `EXISTS (SELECT 1 FROM requisition_approvers ra WHERE ra.requisition_id = r.id AND ra.approver_id = $${params.length})`
@@ -332,6 +333,12 @@ export async function listRequisitions(user, query = {}) {
   const whereClause = conditions.length > 0 ? `WHERE ${conditions.join(' AND ')}` : '';
   const sortCol = SORT_COLUMNS[query.sortBy] || 'r.created_at';
   const sortOrder = String(query.sortOrder || 'desc').toLowerCase() === 'asc' ? 'ASC' : 'DESC';
+
+  return { params, whereClause, sortCol, sortOrder };
+}
+
+export async function listRequisitions(user, query = {}) {
+  const { params, whereClause, sortCol, sortOrder } = buildRequisitionFilterClause(user, query);
 
   const page = Math.max(1, Number.parseInt(query.page, 10) || 1);
   const limit = Math.min(100, Math.max(1, Number.parseInt(query.limit, 10) || 20));
@@ -637,28 +644,140 @@ export async function addComment(user, requisitionId, body) {
   };
 }
 
-export async function exportOpenCommitmentsCsv(user) {
-  if (user.role !== 'approver') {
-    throw new ForbiddenError('Only approvers can export open commitments');
-  }
+async function getExportRows(query = {}) {
+  const hasExplicitFilter =
+    query.scope === 'filtered' ||
+    Boolean(
+      query.q ||
+        query.status ||
+        query.departmentId ||
+        query.ownerId ||
+        query.overdue ||
+        query.archived
+    );
 
-  const { rows } = await pool.query(
-    `SELECT r.id, r.title, r.vendor_name, r.total_amount, r.needed_by_date, d.name AS department_name
-     FROM requisitions r
-     JOIN departments d ON d.id = r.department_id
-     WHERE r.status = 'Ordered' AND r.is_archived = false
-     ORDER BY r.needed_by_date ASC, r.created_at ASC`
+  // Default to Ordered (open commitments) when invoked without filters; otherwise match face filters
+  const effectiveQuery = hasExplicitFilter ? query : { ...query, status: 'Ordered' };
+  const { params, whereClause, sortCol, sortOrder } = buildRequisitionFilterClause(
+    null,
+    effectiveQuery
   );
 
-  const headers = ['ID', 'Title', 'Vendor', 'Department', 'Total', 'Needed By Date'];
+  const { rows } = await pool.query(
+    `SELECT
+       r.id, r.title, r.vendor_name, r.status, r.total_amount, r.needed_by_date,
+       d.name AS department_name,
+       u.name AS owner_name,
+       COALESCE(SUM(rl.ordered_qty - rl.received_qty), 0)::INT AS remaining_qty,
+       COALESCE(SUM((rl.ordered_qty - rl.received_qty) * rl.unit_price), 0)::NUMERIC(14, 2) AS remaining_commitment,
+       (${OVERDUE_SQL}) AS is_overdue
+     FROM requisitions r
+     JOIN departments d ON d.id = r.department_id
+     JOIN users u ON u.id = r.owner_id
+     LEFT JOIN requisition_lines rl ON rl.requisition_id = r.id
+     ${whereClause}
+     GROUP BY r.id, d.name, u.name
+     ORDER BY ${sortCol} ${sortOrder}, r.created_at DESC`,
+    params
+  );
+  return rows;
+}
+
+export async function exportOpenCommitmentsCsv(query = {}) {
+  const rows = await getExportRows(query);
+
+  // Numeric Total/Remaining + Currency column so Excel/BI tools can SUM() cleanly
+  const headers = [
+    'ID',
+    'Title',
+    'Vendor',
+    'Department',
+    'Owner',
+    'Status',
+    'Overdue',
+    'Remaining Qty',
+    'Total',
+    'Remaining Commitment',
+    'Currency',
+    'Needed By Date',
+  ];
   const csvRows = rows.map((r) => [
     r.id,
     r.title,
     r.vendor_name,
     r.department_name,
+    r.owner_name,
+    r.status,
+    r.is_overdue ? 'Yes' : 'No',
+    r.remaining_qty,
     r.total_amount,
+    r.remaining_commitment,
+    'INR',
     formatDateOnly(r.needed_by_date),
   ]);
 
-  return toCsv(headers, csvRows);
+  return `\uFEFF${toCsv(headers, csvRows)}`;
+}
+
+export async function exportOpenCommitmentsXlsx(query = {}) {
+  const rows = await getExportRows(query);
+
+  const workbook = new ExcelJS.Workbook();
+  const sheet = workbook.addWorksheet('Requisitions Export', {
+    views: [{ state: 'frozen', ySplit: 1 }],
+  });
+
+  const cols = [
+    { header: 'ID', key: 'id', minWidth: 38 },
+    { header: 'Title', key: 'title', minWidth: 24 },
+    { header: 'Vendor', key: 'vendor_name', minWidth: 22 },
+    { header: 'Department', key: 'department_name', minWidth: 18 },
+    { header: 'Owner', key: 'owner_name', minWidth: 18 },
+    { header: 'Status', key: 'status', minWidth: 12 },
+    { header: 'Overdue', key: 'overdue', minWidth: 11 },
+    { header: 'Remaining Qty', key: 'remaining_qty', minWidth: 15 },
+    { header: 'Total (INR)', key: 'total_amount', minWidth: 16 },
+    { header: 'Remaining Commitment (INR)', key: 'remaining_commitment', minWidth: 26 },
+    { header: 'Needed By Date', key: 'needed_by_date', minWidth: 16 },
+  ];
+
+  sheet.columns = cols.map((c) => ({ header: c.header, key: c.key, width: c.minWidth }));
+
+  const headerRow = sheet.getRow(1);
+  headerRow.font = { bold: true, color: { argb: 'FFEFE8DD' } };
+  headerRow.fill = {
+    type: 'pattern',
+    pattern: 'solid',
+    fgColor: { argb: 'FF1F2326' },
+  };
+  headerRow.alignment = { vertical: 'middle' };
+
+  for (const r of rows) {
+    const row = sheet.addRow({
+      id: r.id,
+      title: r.title,
+      vendor_name: r.vendor_name,
+      department_name: r.department_name,
+      owner_name: r.owner_name,
+      status: r.status,
+      overdue: r.is_overdue ? 'Yes' : 'No',
+      remaining_qty: r.remaining_qty,
+      total_amount: Number(r.total_amount),
+      remaining_commitment: Number(r.remaining_commitment),
+      needed_by_date: formatDateOnly(r.needed_by_date),
+    });
+    row.getCell('total_amount').numFmt = '₹#,##0.00';
+    row.getCell('remaining_commitment').numFmt = '₹#,##0.00';
+  }
+
+  sheet.columns.forEach((col, i) => {
+    let maxLen = cols[i].minWidth;
+    col.eachCell({ includeEmpty: true }, (cell) => {
+      const len = String(cell.value ?? '').length + 3;
+      if (len > maxLen) maxLen = len;
+    });
+    col.width = Math.min(maxLen, 50);
+  });
+
+  return workbook.xlsx.writeBuffer();
 }

@@ -134,22 +134,24 @@ export default function RequisitionsPage() {
     }
   };
 
-  const handleExportCsv = async () => {
-    setError('');
-    try {
-      const csvText = await apiRequest('/requisitions/export/open-commitments', { raw: true });
-      const blob = new Blob([csvText], { type: 'text/csv;charset=utf-8;' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'open-commitments.csv';
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      URL.revokeObjectURL(url);
-    } catch (err) {
-      setError(err.message);
+  const buildExportUrl = (format) => {
+    const params = new URLSearchParams();
+    params.set('scope', 'filtered');
+    if (debouncedQ) params.set('q', debouncedQ);
+    if (status) params.set('status', status);
+    if (departmentId) params.set('departmentId', departmentId);
+    if (!isApprover && user?.id) {
+      params.set('ownerId', user.id);
+    } else if (isApprover && ownerId) {
+      params.set('ownerId', ownerId);
     }
+    if (overdue) params.set('overdue', 'true');
+    if (archived !== 'false') params.set('archived', archived);
+    params.set('sortBy', sortBy);
+    params.set('sortOrder', sortOrder);
+    if (format === 'xlsx') params.set('format', 'xlsx');
+    const apiBase = import.meta.env.VITE_API_URL || '/api';
+    return `${apiBase}/requisitions/export/open-commitments?${params.toString()}`;
   };
 
   const handleReset = () => {
@@ -184,8 +186,8 @@ export default function RequisitionsPage() {
             {data.totalCount} total matching requisition{data.totalCount === 1 ? '' : 's'}
           </Typography>
         </Box>
-        <Box sx={{ display: 'flex', gap: '0.5rem', width: { xs: '100%', sm: 'auto' } }}>
-          {!isApprover ? (
+        <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', width: { xs: '100%', sm: 'auto' } }}>
+          {!isApprover && (
             <Button
               component={RouterLink}
               to="/requisitions/new"
@@ -196,16 +198,27 @@ export default function RequisitionsPage() {
             >
               New Requisition
             </Button>
-          ) : (
-            <Button
-              variant="outlined"
-              fullWidth={isMobile}
-              onClick={handleExportCsv}
-              startIcon={<Icon name="fi-rr-download" size="0.9rem" />}
-            >
-              Export Open Commitments CSV
-            </Button>
           )}
+          <Button
+            component="a"
+            href={buildExportUrl('csv')}
+            download="requisitions-export.csv"
+            variant="outlined"
+            fullWidth={isMobile}
+            startIcon={<Icon name="fi-rr-download" size="0.9rem" />}
+          >
+            Export CSV
+          </Button>
+          <Button
+            component="a"
+            href={buildExportUrl('xlsx')}
+            download="requisitions-export.xlsx"
+            variant="contained"
+            fullWidth={isMobile}
+            startIcon={<Icon name="fi-rr-file-spreadsheet" size="0.9rem" />}
+          >
+            Export Excel (.xlsx)
+          </Button>
         </Box>
       </Box>
 

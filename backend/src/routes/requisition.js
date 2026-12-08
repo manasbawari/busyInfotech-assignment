@@ -4,14 +4,10 @@ import * as requisitionController from '../controllers/requisition.js';
 
 const router = Router();
 
-router.use(requireAuth);
+// Public (<10k rows) filtered CSV/XLSX export
+router.get('/export/open-commitments', requisitionController.exportOpenCommitmentsCsv);
 
-// Static route must precede /:id
-router.get(
-  '/export/open-commitments',
-  requireRole('approver'),
-  requisitionController.exportOpenCommitmentsCsv
-);
+router.use(requireAuth);
 
 router.get('/', requisitionController.listRequisitions);
 router.post('/', requireRole('requester'), requisitionController.createRequisition);

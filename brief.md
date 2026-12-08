@@ -54,3 +54,4 @@ Fill these files incrementally as each milestone takes shape—never reconstruct
 5. **No Autonomous Git Actions:** Strictly **never** commit, push, or revert on Git/GitHub automatically unless explicitly instructed by the user.
 6. **Secrets & Seed Discipline:** Keep DB URLs, keys, and passwords in environment variables only; seed realistic demo data matching `SUBMISSION.md` credentials.
 7. **Concise Docs:** Keep all `.md` updates terse and bulleted to minimize write tokens.
+8. **Dead-Code Cleanup:** After any feature change or removal, immediately delete unused imports, helpers, routes, or dead branches.

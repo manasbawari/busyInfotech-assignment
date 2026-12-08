@@ -95,7 +95,11 @@ export function getQuarterDateRange(fiscalQuarter) {
 }
 
 function escapeCsvCell(val) {
-  const str = val === null || val === undefined ? '' : String(val);
+  let str = val === null || val === undefined ? '' : String(val);
+  // Neutralize CSV formula injection (=, +, -, @, tab, CR)
+  if (/^[=+\-@\t\r]/.test(str)) {
+    str = `'${str}`;
+  }
   if (/[",\r\n]/.test(str)) {
     return `"${str.replace(/"/g, '""')}"`;
   }

@@ -2,16 +2,20 @@ import { useState } from 'react';
 import { Link as RouterLink, useLocation, useNavigate } from 'react-router-dom';
 import {
   AppBar,
+  Avatar,
   Badge,
   Box,
   Button,
   Chip,
+  Divider,
   Drawer,
   IconButton,
   List,
   ListItemButton,
   ListItemIcon,
   ListItemText,
+  Popover,
+  Stack,
   Toolbar,
   Typography,
   useMediaQuery,
@@ -28,6 +32,7 @@ export default function Navbar() {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('md'));
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [profileAnchor, setProfileAnchor] = useState(null);
 
   if (!user) return null;
 
@@ -48,6 +53,7 @@ export default function Navbar() {
   ];
 
   const handleLogout = () => {
+    setProfileAnchor(null);
     logout();
     navigate('/login');
   };
@@ -55,9 +61,11 @@ export default function Navbar() {
   const isActive = (path) =>
     location.pathname === path || location.pathname.startsWith(`${path}/`);
 
-  const roleChipLabel = isApprover
-    ? `Approver · Limit ${formatCurrency(user.approval_limit)}`
-    : 'Requester';
+  const initials = (user.name || user.email || 'U')
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((part) => part[0]?.toUpperCase() || '')
+    .join('');
 
   return (
     <>
@@ -65,9 +73,9 @@ export default function Navbar() {
         position="sticky"
         elevation={0}
         sx={{
-          backgroundColor: '#1F2326', // Ink
-          color: '#EFE8DD',           // Limestone
-          borderBottom: '2px solid #B08D57', // Brass accent line
+          backgroundColor: '#1F2326',
+          color: '#EFE8DD',
+          borderBottom: '2px solid #B08D57',
           borderRadius: 0,
         }}
       >
@@ -153,7 +161,7 @@ export default function Navbar() {
             </Box>
           )}
 
-          {/* Cluster 3: Identity Pill & Logout */}
+          {/* Cluster 3: Alerts (mobile) + User Profile Icon */}
           <Box sx={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
             {isMobile && alertCount > 0 && (
               <IconButton
@@ -168,37 +176,126 @@ export default function Navbar() {
                 </Badge>
               </IconButton>
             )}
-            {!isMobile && (
-              <Typography variant="caption" sx={{ color: '#EFE8DD', fontWeight: 500 }}>
-                {user.name}
-              </Typography>
-            )}
-            <Chip
-              size="small"
-              label={roleChipLabel}
-              sx={{
-                backgroundColor: isApprover ? '#5F6B4E' : '#B08D57',
-                color: isApprover ? '#FAF8F4' : '#1F2326',
-                fontWeight: 700,
-                fontSize: '0.72rem',
-                maxWidth: { xs: '10.5rem', sm: 'none' },
-              }}
-            />
-            {!isMobile && (
-              <IconButton
-                onClick={handleLogout}
-                title="Sign out"
+            <IconButton
+              onClick={(e) => setProfileAnchor(e.currentTarget)}
+              aria-label="Open user profile"
+              title="User Profile"
+              sx={{ p: '0.2rem' }}
+            >
+              <Avatar
                 sx={{
-                  color: '#FCA5A5',
-                  '&:hover': { backgroundColor: 'rgba(220, 38, 38, 0.2)', color: '#FFFFFF' },
+                  width: '2.25rem',
+                  height: '2.25rem',
+                  backgroundColor: '#EFE8DD',
+                  color: '#1F2326',
+                  border: '2px solid #B08D57',
+                  fontSize: '0.85rem',
+                  fontWeight: 700,
                 }}
               >
-                <Icon name="fi-rr-sign-out-alt" size="1rem" />
-              </IconButton>
-            )}
+                {initials || <Icon name="fi-rr-user" size="1rem" />}
+              </Avatar>
+            </IconButton>
           </Box>
         </Toolbar>
       </AppBar>
+
+      {/* User Profile Popover */}
+      <Popover
+        open={Boolean(profileAnchor)}
+        anchorEl={profileAnchor}
+        onClose={() => setProfileAnchor(null)}
+        anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }}
+        transformOrigin={{ vertical: 'top', horizontal: 'right' }}
+        PaperProps={{
+          sx: {
+            mt: '0.5rem',
+            width: '18.5rem',
+            backgroundColor: '#FAF8F4',
+            border: '1px solid #D5CBBD',
+            p: '1rem',
+          },
+        }}
+      >
+        <Stack spacing="0.75rem">
+          <Box sx={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+            <Avatar
+              sx={{
+                width: '2.75rem',
+                height: '2.75rem',
+                backgroundColor: '#1F2326',
+                color: '#EFE8DD',
+                border: '2px solid #B08D57',
+                fontWeight: 700,
+              }}
+            >
+              {initials || <Icon name="fi-rr-user" size="1.1rem" />}
+            </Avatar>
+            <Box sx={{ minWidth: 0 }}>
+              <Typography sx={{ fontWeight: 700 }} noWrap>
+                {user.name}
+              </Typography>
+              <Typography variant="caption" color="text.secondary" noWrap display="block">
+                {user.email}
+              </Typography>
+            </Box>
+          </Box>
+
+          <Divider />
+
+          <Stack spacing="0.45rem">
+            <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+              <Typography variant="caption" color="text.secondary">
+                Role
+              </Typography>
+              <Chip
+                size="small"
+                label={isApprover ? 'Approver' : 'Requester'}
+                sx={{
+                  backgroundColor: isApprover ? '#5F6B4E' : '#B08D57',
+                  color: isApprover ? '#FAF8F4' : '#1F2326',
+                  fontWeight: 700,
+                  fontSize: '0.72rem',
+                  textTransform: 'capitalize',
+                }}
+              />
+            </Box>
+            {isApprover && (
+              <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                <Typography variant="caption" color="text.secondary">
+                  Approval Limit
+                </Typography>
+                <Typography variant="body2" className="tabular-nums" sx={{ fontWeight: 700 }}>
+                  {formatCurrency(user.approval_limit)}
+                </Typography>
+              </Box>
+            )}
+            {user.created_at && (
+              <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                <Typography variant="caption" color="text.secondary">
+                  Member Since
+                </Typography>
+                <Typography variant="caption" className="tabular-nums" sx={{ fontWeight: 600 }}>
+                  {new Date(user.created_at).toLocaleDateString()}
+                </Typography>
+              </Box>
+            )}
+          </Stack>
+
+          <Divider />
+
+          <Button
+            variant="contained"
+            color="error"
+            size="small"
+            fullWidth
+            onClick={handleLogout}
+            startIcon={<Icon name="fi-rr-sign-out-alt" size="0.9rem" />}
+          >
+            Sign Out
+          </Button>
+        </Stack>
+      </Popover>
 
       {/* Mobile Drawer */}
       <Drawer
@@ -214,11 +311,28 @@ export default function Navbar() {
           },
         }}
       >
-        <Box sx={{ p: '1rem', backgroundColor: '#1F2326', color: '#EFE8DD' }}>
-          <Typography sx={{ fontWeight: 700, fontSize: '1.05rem' }}>{user.name}</Typography>
-          <Typography variant="caption" sx={{ color: '#B08D57', display: 'block', mt: '0.2rem', fontWeight: 600 }}>
-            {roleChipLabel}
-          </Typography>
+        <Box sx={{ p: '1rem', backgroundColor: '#1F2326', color: '#EFE8DD', display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
+          <Avatar
+            sx={{
+              width: '2.25rem',
+              height: '2.25rem',
+              backgroundColor: '#EFE8DD',
+              color: '#1F2326',
+              border: '2px solid #B08D57',
+              fontSize: '0.85rem',
+              fontWeight: 700,
+            }}
+          >
+            {initials || <Icon name="fi-rr-user" size="1rem" />}
+          </Avatar>
+          <Box sx={{ minWidth: 0 }}>
+            <Typography sx={{ fontWeight: 700, fontSize: '0.95rem' }} noWrap>
+              {user.name}
+            </Typography>
+            <Typography variant="caption" sx={{ color: '#D5CBBD', display: 'block' }} noWrap>
+              {user.email}
+            </Typography>
+          </Box>
         </Box>
         <List sx={{ p: '0.5rem' }}>
           {navItems.map((item) => {

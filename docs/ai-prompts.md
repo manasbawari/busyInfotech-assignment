@@ -305,3 +305,9 @@ Added X/Y axis labels and `<LabelList position="top">` value labels above every 
 
 ### What you got
 Set `interval={0}` across all 3 `<XAxis>` components (and angled `-15°` ticks with `height={48}` on By Department) in `frontend/src/pages/DashboardPage.jsx` so Recharts never auto-skips middle tick labels.
+
+### Prompt 46
+> create a user profile icon for both the roles upon click will open the user profile which will show the user details, this will allow us to refrain the explicit mention of requester and approver on the navbar
+
+### What you got
+Replaced the explicit role chip and name text on `Navbar.jsx` with a clickable User Profile avatar/icon that opens a Profile popover displaying name, email, role, approval limit (for approvers), member-since date, and Sign Out; updated `frontend/ui.md`.

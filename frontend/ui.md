@@ -30,7 +30,7 @@
 2. **Workspace Links (Role-Labeled):**
    - **Requester:** `Dashboard` · `My Requisitions` (`/requisitions`) · `Alerts` (`/alerts` + live red badge when `count > 0`) · `Catalog & Budgets` (`/catalog`).
    - **Approver:** `Dashboard` · `Approvals` (`/approvals`) · `All Requisitions` (`/requisitions`) · `Alerts` (`/alerts` + live red badge) · `Catalog & Budgets` (`/catalog`).
-3. **Identity Cluster:** User name, high-contrast **Role Chip** (`Requester` on `#C4D6C1`, or `Approver · Limit ₹X` on `#B2C8B4`), `Logout` (`fi-rr-sign-out-alt`). Collapses to MUI Drawer `< 768px`.
+3. **User Profile Trigger:** Circular user avatar/profile icon button opening a Profile popover with full name, email, role, approval limit (`₹`, Approver only), member-since date, and Sign Out button (no explicit role chip on the navbar). Collapses to MUI Drawer `< 768px`.
 
 ## 5. Role-Segregated Screens & Feature Clumping
 

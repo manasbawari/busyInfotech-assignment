@@ -360,3 +360,11 @@ Increased `borderRadius` to `1rem` on the `Paper` card in `LoginPage.jsx`.
 
 ### What you got
 Removed both 10-second simulation `setTimeout` delays from `handleLogin` and `handleRegister` in `LoginPage.jsx`, keeping the spinner and free-tier sleep message active for real network latency.
+
+
+### Prompt 55
+> i have created the queries in the supabse, now give me sql queries that i will run in the sql eitor which will input lots of demo demo data containning multiple variety
+> use only 2 requester and 2 approvers
+
+### What you got
+Generated an idempotent PostgreSQL seed SQL script for the Supabase SQL Editor with exactly 2 requesters and 2 approvers (`Password123!`), 4 departments, quarterly budgets, 4 vendors, 10 catalog items, and 14 varied requisitions spanning all 6 statuses, partial/overdue/dismissed/archived cases, receipts, comments, and multi-week received history.

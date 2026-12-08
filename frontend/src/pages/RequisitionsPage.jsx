@@ -261,7 +261,7 @@ export default function RequisitionsPage() {
                 sx={{
                   backgroundColor: active ? '#1F2326' : '#FFFFFF',
                   color: active ? '#EFE8DD' : '#1F2326',
-                  border: '1px solid #D5CBBD',
+                  border: '1px solid rgba(31, 35, 38, 0.12)',
                   fontWeight: 600,
                   fontSize: '0.78rem',
                 }}

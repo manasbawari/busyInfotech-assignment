@@ -62,7 +62,7 @@ export const theme = createTheme({
       styleOverrides: {
         root: {
           backgroundColor: '#EFE8DD',
-          border: '1px solid #D5CBBD',
+          border: '1px solid rgba(31, 35, 38, 0.1)',
           borderRadius: '0.5rem',
         },
       },
@@ -72,7 +72,7 @@ export const theme = createTheme({
       styleOverrides: {
         root: {
           backgroundColor: '#EFE8DD',
-          border: '1px solid #D5CBBD',
+          border: '1px solid rgba(31, 35, 38, 0.1)',
           borderRadius: '0.5rem',
         },
       },
@@ -81,7 +81,7 @@ export const theme = createTheme({
       styleOverrides: {
         paper: {
           backgroundColor: '#FAF8F4',
-          border: '1px solid #D5CBBD',
+          border: '1px solid rgba(31, 35, 38, 0.12)',
         },
       },
     },
@@ -90,28 +90,28 @@ export const theme = createTheme({
       styleOverrides: {
         root: {
           minHeight: '2.5rem',
-          borderRadius: '0.375rem',
+          borderRadius: '0.45rem',
           padding: '0.45rem 1rem',
           '@media (max-width:767.95px)': {
             minHeight: '2.75rem',
           },
         },
         outlined: {
-          borderColor: '#B08D57',
+          borderColor: 'rgba(31, 35, 38, 0.18)',
           backgroundColor: '#FAF8F4',
           color: '#1F2326',
           '&:hover': {
             backgroundColor: '#E5DCCB',
-            borderColor: '#1F2326',
+            borderColor: 'rgba(31, 35, 38, 0.35)',
           },
         },
         outlinedError: {
-          borderColor: '#DC2626',
+          borderColor: 'rgba(220, 38, 38, 0.35)',
           backgroundColor: '#FEF2F2',
           color: '#DC2626',
           '&:hover': {
             backgroundColor: '#FEE2E2',
-            borderColor: '#B91C1C',
+            borderColor: 'rgba(185, 28, 28, 0.6)',
           },
         },
       },
@@ -127,14 +127,14 @@ export const theme = createTheme({
       styleOverrides: {
         root: {
           fontSize: '0.875rem',
-          borderBottom: '1px solid #EFE8DD',
+          borderBottom: '1px solid rgba(31, 35, 38, 0.08)',
           padding: '0.75rem 0.875rem',
         },
         head: {
           fontWeight: 600,
           backgroundColor: '#EFE8DD',
           color: '#1F2326',
-          borderBottom: '1px solid #D5CBBD',
+          borderBottom: '1px solid rgba(31, 35, 38, 0.14)',
         },
       },
     },

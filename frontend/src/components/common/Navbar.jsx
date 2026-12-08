@@ -75,7 +75,7 @@ export default function Navbar() {
         sx={{
           backgroundColor: '#1F2326',
           color: '#EFE8DD',
-          borderBottom: '2px solid #B08D57',
+          borderBottom: '1px solid rgba(176, 141, 87, 0.4)',
           borderRadius: 0,
         }}
       >
@@ -188,7 +188,7 @@ export default function Navbar() {
                   height: '2.25rem',
                   backgroundColor: '#EFE8DD',
                   color: '#1F2326',
-                  border: '2px solid #B08D57',
+                  border: '1.5px solid rgba(176, 141, 87, 0.65)',
                   fontSize: '0.85rem',
                   fontWeight: 700,
                 }}
@@ -225,7 +225,7 @@ export default function Navbar() {
                 height: '2.75rem',
                 backgroundColor: '#1F2326',
                 color: '#EFE8DD',
-                border: '2px solid #B08D57',
+                border: '1.5px solid rgba(176, 141, 87, 0.65)',
                 fontWeight: 700,
               }}
             >

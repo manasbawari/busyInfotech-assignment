@@ -317,3 +317,9 @@ Replaced the explicit role chip and name text on `Navbar.jsx` with a clickable U
 
 ### What you got
 Split the `Owner` column in both `exportOpenCommitmentsCsv` and `exportOpenCommitmentsXlsx` (`backend/src/services/requisition.js`) into `Owner Name` (`u.name`) and `Owner Role` (`u.role`), and updated `docs/postman-guide.md`.
+
+### Prompt 48
+> some button and role tags have very prominent boundary and border, make them a little soft.
+
+### What you got
+Softened borders across `muiTheme.js` (outlined buttons, papers, cards, tables), `StatusBadge.jsx`, `Navbar.jsx`, `RequisitionsPage.jsx`, and `ApprovalsQueuePage.jsx` using subtle translucent `rgba(...)` hairline borders.

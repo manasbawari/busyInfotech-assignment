@@ -220,7 +220,7 @@ export default function ApprovalsQueuePage() {
             const checked = selectedIds.includes(item.id);
 
             return (
-              <Card key={item.id} sx={{ border: checked ? '2px solid #1F2326' : '1px solid #D5CBBD' }}>
+              <Card key={item.id} sx={{ border: checked ? '1.5px solid #1F2326' : '1px solid rgba(31, 35, 38, 0.1)' }}>
                 <CardContent sx={{ p: '0.95rem !important' }}>
                   <Box sx={{ display: 'flex', alignItems: 'flex-start', gap: '0.5rem' }}>
                     <Checkbox
@@ -262,7 +262,7 @@ export default function ApprovalsQueuePage() {
                           sx={{
                             backgroundColor: isAssigned ? '#B08D57' : '#FFFFFF',
                             color: '#1F2326',
-                            border: '1px solid #D5CBBD',
+                            border: '1px solid rgba(31, 35, 38, 0.12)',
                             fontWeight: 600,
                             fontSize: '0.72rem',
                           }}

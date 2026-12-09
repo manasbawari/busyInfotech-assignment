@@ -20,7 +20,7 @@
 - **M:N:** `requisitions ↔ users` (eligible approvers via `requisition_approvers`).
 
 ## DB vs App Constraints
-- **DB:** PKs, FKs (`ON DELETE RESTRICT` on historical tables), `UNIQUE`, `NOT NULL`, `NUMERIC(12,2)`/`(14,2)`, `CHECK` (`ordered_qty > 0`, `0 <= received_qty <= ordered_qty`, `quantity_received > 0`, valid `status`/`role`), and `BEFORE UPDATE OR DELETE` trigger blocking mutations on `requisition_timeline`, `requisition_comments`, `receipts`, `receipt_lines`.
+- **DB:** PKs, FKs (`ON DELETE RESTRICT` on historical/core tables; `ON DELETE CASCADE` on `requisition_approvers` and `overdue_alert_dismissals`), `UNIQUE`, `NOT NULL`, `NUMERIC(12,2)`/`(14,2)`, `CHECK` (`ordered_qty > 0`, `0 <= received_qty <= ordered_qty`, `quantity_received > 0`, valid `status`/`role`), and `BEFORE UPDATE OR DELETE` trigger blocking mutations on `requisition_timeline`, `requisition_comments`, `receipts`, `receipt_lines`.
 - **App (in DB transactions with `SELECT ... FOR UPDATE` + `version` check):**
   - Approver must be assigned in `requisition_approvers` AND have `approval_limit >= total_amount` to approve.
   - Valid status transitions, mandatory rejection reason, no line edits after submission, no over-receiving, `Received` only when all lines have `received_qty = ordered_qty`.

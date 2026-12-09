@@ -23,7 +23,7 @@
 - **Collapsible Filters & Full-Screen Modals:** Secondary filters collapse into an expandable `Filters` drawer/accordion on mobile; `ReceiptModal` and Reject dialogs use MUI `fullScreen` below `768px`.
 - **Sticky Mobile Action Bars:** `ApprovalsQueuePage` (`Bulk Approve`) and `RequisitionDetailPage` (`Approve`/`Reject`/`Submit`) pin a sticky bottom action bar (`position: sticky; bottom: 0`) with full-width or 50/50 split buttons on mobile.
 - **Responsive Charts:** 8-week bar chart uses `100%` flex width with `MM-DD` labels so `360px` screens never clip.
-- **Buttons:** Primary (`--black`), Secondary (`#E0E4D7`/`#C4D6C1` + `--border`), Danger (`--danger`).
+- **Buttons & Borders:** Primary (`#1F2326`), Secondary (`#B08D57`/`#5F6B4E`), Critical/Danger (`#DC2626`), with soft translucent `rgba(...)` hairline borders on buttons, status tags, and cards.
 
 ## 4. Navigation Bar (`Navbar.jsx`) — 3 Visual Clusters
 1. **Brand:** `ProcureFlow` (`fi-rr-shopping-bag`) → `/dashboard`.
@@ -35,18 +35,18 @@
 ## 5. Role-Segregated Screens & Feature Clumping
 
 ### 5.1 Login & Register (`LoginPage` — `/login`)
-- Centered `26.25rem` (`420px`) card on `#F0F4E1` canvas with `Sign In` (`POST /api/auth/login`) and `Create Account` tab (`POST /api/auth/register` with `role` + `approval_limit` for demo testing).
+- Centered `26.25rem` (`420px`) rounded (`1rem` radius) card on `#FAF8F4` canvas with `Sign In` (`POST /api/auth/login`) and `Create Account` tab (`POST /api/auth/register` with `role` + `approval_limit` for demo testing), plus an active loading spinner and free-tier sleep notice while requests wait.
 
 ### 5.2 Dashboard (`DashboardPage` — `/dashboard`)
 - Consumes `GET /api/dashboard?quarter=YYYY-Q#`.
 - **Clump 1 — Actionable KPI Strip (4 Cards):** `Awaiting Approval` (links → `/approvals` for Approver, `/requisitions?status=Submitted` for Requester), `Open Commitments ₹` (links → `/requisitions?status=Ordered`), `Overdue` (links → `/alerts`), `Received This Week` (links → `/requisitions?status=Received`).
-- **Clump 2 — Breakdowns & Trend:** `By Status` + `By Department` summary cards paired next to the CSS 8-week `Received / Week` bar chart.
+- **Clump 2 — Breakdowns & Trend:** `By Status` + `By Department (₹)` + 8-week `Received Per Week` Recharts bar charts with X/Y axis labels, `interval={0}` tick visibility, and values above each bar.
 - **Clump 3 — Department Quarterly Budgets (Stretch #4):** Quarter selector + progress cards (`utilized / allocated`, warning at `>= 85%`, danger `> 100%`).
 - **Role Scope:** **Requester** sees own requisition KPIs/charts + department budget headroom; **Approver** sees company-wide totals.
 
 ### 5.3 Requisitions List (`RequisitionsPage` — `/requisitions`)
 - Consumes `GET /api/requisitions` (100% server-side `q`, `status`, `departmentId`, `ownerId`, `overdue`, `assignedToMe`, `archived`, `sortBy`, `sortOrder`, `page`, `limit`).
-- **Clump 1 — Role Action Header:** **Requester** gets `+ New Requisition` (`fi-rr-plus`); **Approver** gets `Export CSV` + `Export Excel (.xlsx)` (`fi-rr-download`, `GET /api/requisitions/export/open-commitments`).
+- **Clump 1 — Role Action Header:** **Requester** gets `+ New Requisition` (`fi-rr-plus`); both roles get filtered `Export CSV` + `Export Excel (.xlsx)` (`fi-rr-download`, `API_ROUTES.requisitions.exportOpenCommitments`).
 - **Clump 2 — Search & Status Quick-Filter Strip:** Instant search (`title`/`vendor`) + status filter chips (`All`, `Draft`, `Rejected`, `Submitted`, `Approved`, `Ordered`, `Received`), plus collapsible `More Filters` (`Department`, `Owner` via `GET /api/auth/owners` *[Approver only]*, `Overdue Only`, `Archived`, `Sort By`).
 - **Clump 3 — Results & Pagination:** Rows/mobile cards showing `Title`, `Vendor · Department`, `Needed-By` (highlighted red if `is_overdue`), `Status` pill, `Total`, plus inline `Archive`/`Restore` (Requester only) and server `totalCount` pagination.
 

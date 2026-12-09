@@ -34,3 +34,9 @@ below, not necessarily the last one; add a **Later reversed:** line to whichever
 - **Chose:** Material UI (`@mui/material`) + Flaticon (`@flaticon/flaticon-uicons`) + segregated `components/{common,requester,approver}/` architecture with root `rem` scaling.
 - **Rejected:** Unstyled raw CSS-only components or mixing requester/approver action logic inside monolithic pages.
 - **Why:** Delivers responsive dialogs/drawers/cards quickly for mobile approvals (Stretch #8), enforces uniform typography via one `html` root `font-size`, and cleanly separates role-specific UI controls.
+
+## Decision 6
+
+- **Chose:** Server-side filtered CSV & `.xlsx` (`exceljs`) export at `/api/requisitions/export/open-commitments` (before `requireAuth` for `<a href download>` `<10k` rows) and centralized `API_ROUTES` built from `VITE_API_URL`.
+- **Rejected:** Client-side CSV generation from paginated tables or scattering relative `/api` strings across page components.
+- **Why:** Ensures exports reflect the full server-filtered dataset with formatted INR numeric cells, and guarantees switching `VITE_API_URL` updates every frontend request and export link together.

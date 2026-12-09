@@ -376,3 +376,8 @@ Generated an idempotent PostgreSQL seed SQL script for the Supabase SQL Editor w
 ### Prompt 58
 > create an env file for the frontend and all the routes must be imported from the env so that when i change the env url, everything changes together
 - Created `frontend/.env` and `frontend/.env.example` with `VITE_API_URL`, centralized all backend endpoints in `frontend/src/api/routes.js` (`API_BASE_URL` and `API_ROUTES`), updated `frontend/src/api/client.js`, `frontend/vite.config.js`, `AuthContext.jsx`, and all pages to consume routes exclusively from `API_ROUTES`, and verified with `vite build`.
+
+### Prompt 59
+> https://busyinfotech-frontend.vercel.app
+> this is the deployed link, populate the submission.md and other md filed
+- Populated `SUBMISSION.md` with the GitHub repository link, Vercel live URL (`https://busyinfotech-frontend.vercel.app`), hosting stack, demo credentials, cold-start notes, honest goal checklist (`1–10`), actual time spent, next steps, and reflection; synced `docs/architecture.md`, `docs/plan.md`, `docs/decisions.md`, `docs/schema.md`, `docs/postman-guide.md`, and `frontend/ui.md`.

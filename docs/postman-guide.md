@@ -1,6 +1,6 @@
 # Postman Testing Guide
 
-- **Base URL:** `http://localhost:3000/api`
+- **Base URL:** `http://localhost:3000/api` *(local)* or `https://<your-backend>.onrender.com/api` *(Render deployment)*; frontend reads `VITE_API_URL` via `frontend/src/api/routes.js`.
 - **Headers:** `Content-Type: application/json` (for JSON bodies), `Authorization: Bearer <token>` (where JWT is required)
 - **Error Responses:** `{ "error": "<message>" }` (`400` validation, `401` invalid/missing JWT, `403` role/limit/immutability, `404` not found, `409` duplicate/stale `version`)
 
